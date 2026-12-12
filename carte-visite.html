@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Carte de visite — MECATRO ALPHA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Carte de visite 85 × 55 mm, recto / verso — charte : #1A1A1A, rouge #E63926, blanc. */
+    :root{--ink:#1A1A1A;--red:#E63926}
+    *{box-sizing:border-box}
+    body{margin:0;background:#e9e9ec;font-family:Manrope,Arial,sans-serif;color:#141416}
+    .tools{max-width:980px;margin:0 auto;padding:28px 20px 6px}
+    .tools h1{margin:0 0 6px;font:800 32px/1 'Barlow Condensed',sans-serif;text-transform:uppercase}
+    .tools p{margin:6px 0;color:#55575c;font-size:14px;line-height:1.5}
+    .warn{display:none;margin:14px 0 4px;padding:12px 16px;border-radius:14px;background:#fff1ef;color:#a3180c;font-weight:700;font-size:14px;border:1px solid #f3c2bb}
+    .provisional .warn{display:block}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0}
+    .actions button{height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:800 13px/1 Manrope,sans-serif;letter-spacing:.04em;cursor:pointer}
+    .actions button.alt{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+    .sheet{max-width:980px;margin:0 auto;padding:22px 20px 60px;display:flex;flex-wrap:wrap;gap:28px;justify-content:center}
+    .face-wrap{display:flex;flex-direction:column;align-items:center;gap:8px}
+    .face-wrap small{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#77797e}
+    .card{position:relative;width:85mm;height:55mm;border-radius:3.5mm;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+    /* Recto */
+    .recto{background:radial-gradient(120% 120% at 85% 0%,#2a2a2a 0%,var(--ink) 55%);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:5mm}
+    .recto:before{content:'';position:absolute;left:0;right:0;bottom:0;height:1.4mm;background:var(--red)}
+    .recto:after{content:'';position:absolute;right:-14mm;top:-14mm;width:38mm;height:38mm;border-radius:50%;background:radial-gradient(closest-side,rgba(230,57,38,.28),transparent)}
+    .recto img{width:52mm;height:auto;position:relative;z-index:1}
+    .recto p{position:relative;z-index:1;margin:3mm 0 0;font-size:2.6mm;letter-spacing:.06em;color:rgba(255,255,255,.82)}
+    .recto .act{margin-top:2mm;font:700 2.1mm/1 Manrope,sans-serif;letter-spacing:.22em;color:var(--red);text-transform:uppercase}
+    /* Verso */
+    .verso{background:#fff;display:grid;grid-template-columns:1fr 24mm;gap:3.5mm;padding:4.6mm 4.6mm 4.2mm 5mm}
+    .verso:before{content:'';position:absolute;left:0;top:0;bottom:0;width:1.4mm;background:var(--red)}
+    .v-name{font:800 5.2mm/1 'Barlow Condensed',sans-serif;letter-spacing:.04em;color:var(--ink)}
+    .v-act{margin-top:1mm;font-size:1.95mm;font-weight:700;letter-spacing:.04em;color:#6b6d73}
+    .v-list{margin:2.6mm 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:1.25mm}
+    .v-list li{display:flex;gap:1.6mm;align-items:flex-start;font-size:2.35mm;line-height:1.3;color:var(--ink)}
+    .v-list svg{flex:none;width:2.7mm;height:2.7mm;margin-top:.1mm;fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .v-list b{font-weight:800}
+    .v-qr{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2mm}
+    .v-qr .qr{width:24mm;height:auto}
+    .v-qr .qr svg{display:block;width:100%;height:auto}
+    .v-qr span{font-size:1.7mm;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-align:center;line-height:1.3}
+    .stamp{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-14deg);padding:1.2mm 3mm;border:.5mm solid #c21f12;color:#c21f12;background:rgba(255,255,255,.82);font:800 3mm/1 Manrope,sans-serif;letter-spacing:.06em;white-space:nowrap;z-index:5}
+    .provisional .stamp{display:block}
+    .url{margin-top:6px;font-size:12px;color:#55575c;word-break:break-all}
+    @media print{
+      @page{size:A4;margin:12mm}
+      body{background:#fff}
+      .tools{display:none}
+      .sheet{padding:0;gap:8mm;justify-content:flex-start}
+      .face-wrap small{display:none}
+      .card{box-shadow:none;outline:.2mm dashed #bbb;outline-offset:1.5mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    }
+  </style>
+</head>
+<body>
+  <div class="tools">
+    <h1>Carte de visite</h1>
+    <p>Format 85 × 55 mm, recto et verso. Le QR code mène au site par le lien de suivi <code>/q/c1</code> : la page d'arrivée se change ensuite dans le back-office, sans réimprimer les cartes.</p>
+    <p class="warn" id="warn"></p>
+    <div class="actions"><button type="button" id="print">Imprimer / enregistrer en PDF</button><button type="button" class="alt" id="svg">Télécharger le QR (SVG)</button></div>
+    <p class="url" id="url"></p>
+  </div>
+  <div class="sheet">
+    <div class="face-wrap"><small>Recto</small>
+      <div class="card recto"><img src="assets/logo-mecatro-alpha.png" alt="MECATRO ALPHA"><p>Un service de qualité à votre portée.</p><div class="act">Mécanique · Électricité · Électronique · Programmation</div><div class="stamp">PROVISOIRE — NE PAS IMPRIMER</div></div>
+    </div>
+    <div class="face-wrap"><small>Verso</small>
+      <div class="card verso">
+        <div>
+          <div class="v-name">MECATRO ALPHA</div>
+          <div class="v-act">Garage automobile · Bastos, Yaoundé</div>
+          <ul class="v-list">
+            <li><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Bastos · À côté de l'ancienne Ambassade de Suisse (ancien Camtel), Yaoundé<br>Plus Code : <b>VGV8+XV2</b></span></li>
+            <li><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg><span><b>695 82 15 12</b> · <b>676 11 59 03</b></span></li>
+            <li><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>mecatroalpha@gmail.com</span></li>
+          </ul>
+        </div>
+        <div class="v-qr"><div class="qr" id="qr"></div><span>Scannez pour<br>visiter le site</span></div>
+        <div class="stamp">PROVISOIRE — NE PAS IMPRIMER</div>
+      </div>
+    </div>
+  </div>
+  <script src="config.js"></script><script src="js/api.js"></script><script src="vendor/qrcode-generator.js"></script><script src="js/qr-render.js"></script>
+  <script>
+    (() => {
+      const final = MA.siteUrlIsFinal();
+      const url = MA.siteBase() + '/q/c1';
+      const r = MAQR.toSvg(url, { level: 'Q' });
+      MAQR.mount(document.getElementById('qr'), r.svg);
+      document.getElementById('url').textContent = 'Lien encodé : ' + url;
+      if (!final) {
+        document.body.classList.add('provisional');
+        document.getElementById('warn').textContent = 'Domaine pas encore acheté : ce QR pointe vers une adresse d\'essai (' + MA.siteBase() + '). Ne pas imprimer. Après achat du domaine HTTPS, renseignez siteUrl et siteUrlIsFinal dans config.js : la carte se met à jour seule.';
+      }
+      document.getElementById('print').addEventListener('click', () => print());
+      document.getElementById('svg').addEventListener('click', () => MAQR.downloadSvg((final ? '' : 'PROVISOIRE_') + 'qr-carte-de-visite.svg', r.svg));
+    })();
+  </script>
+</body>
+</html>

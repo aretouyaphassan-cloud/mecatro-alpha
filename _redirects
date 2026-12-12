@@ -1,0 +1,9 @@
+# Netlify / Cloudflare Pages — réécritures (200 = l'adresse affichée ne change pas)
+/q/*        /q.html          200
+/avis       /avis.html       200
+/admin/qr   /admin/qr.html   200
+/admin/factures   /admin/factures.html   200
+/admin/carnet   /admin/carnet.html   200
+/pieces   /pieces.html   200
+
+/localisation   /localisation.html   200

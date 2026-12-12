@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#101114">
+  <title>Votre avis — MECATRO ALPHA</title>
+  <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/v3.css">
+</head>
+<body class="v3-page">
+  <header class="v3-top">
+    <a href="/" aria-label="MECATRO ALPHA"><img src="/assets/logo-mecatro-alpha.jpg" alt="MECATRO ALPHA"></a>
+    <button class="v3-lang" id="langToggle" type="button" aria-label="Change language / Changer de langue">EN</button>
+  </header>
+
+  <main class="v3-main">
+    <div class="section-kicker" data-fr="VOTRE AVIS" data-en="YOUR FEEDBACK">VOTRE AVIS</div>
+    <h1><span data-fr="COMMENT S'EST PASSÉE" data-en="HOW DID YOUR">COMMENT S'EST PASSÉE</span><br><em data-fr="VOTRE INTERVENTION ?" data-en="SERVICE GO?">VOTRE INTERVENTION ?</em></h1>
+
+    <section class="v3-state" id="stateLoading" aria-live="polite">
+      <p data-fr="Vérification de votre lien…" data-en="Checking your link…">Vérification de votre lien…</p>
+    </section>
+
+    <section class="v3-state" id="stateError" hidden aria-live="assertive">
+      <h2 id="errorTitle"></h2><p id="errorText"></p>
+    </section>
+
+    <section class="v3-state" id="stateDone" hidden aria-live="polite">
+      <h2 data-fr="MERCI." data-en="THANK YOU.">MERCI.</h2>
+      <p data-fr="Votre avis a bien été transmis à MECATRO ALPHA. Il sera relu par le garage avant toute publication." data-en="Your feedback has been sent to MECATRO ALPHA. The garage reviews it before any publication.">Votre avis a bien été transmis à MECATRO ALPHA. Il sera relu par le garage avant toute publication.</p>
+    </section>
+
+    <div id="stateForm" hidden>
+      <p class="v3-lead" data-fr="Ce lien est personnel et ne fonctionne qu'une seule fois. Il ne donne accès ni à votre facture ni à votre dossier." data-en="This link is personal and works only once. It gives no access to your invoice or your file.">Ce lien est personnel et ne fonctionne qu'une seule fois. Il ne donne accès ni à votre facture ni à votre dossier.</p>
+      <div class="v3-context" id="context" aria-label="Intervention"></div>
+
+      <form class="v3-card" id="reviewForm" novalidate>
+        <fieldset class="v3-score">
+          <legend class="v3-legend" data-fr="NOTE GÉNÉRALE (OBLIGATOIRE)" data-en="OVERALL SCORE (REQUIRED)">NOTE GÉNÉRALE (OBLIGATOIRE)</legend>
+          <div class="v3-scale" id="overallScale"></div>
+          <div class="v3-scale-ends"><span data-fr="1 — très insatisfait" data-en="1 — very dissatisfied">1 — très insatisfait</span><span data-fr="10 — excellent" data-en="10 — excellent">10 — excellent</span></div>
+        </fieldset>
+
+        <div class="v3-field">
+          <span data-fr="EN DÉTAIL (FACULTATIF)" data-en="IN DETAIL (OPTIONAL)">EN DÉTAIL (FACULTATIF)</span>
+          <div class="v3-criteria">
+            <label><span class="v3-hint" data-fr="Qualité de la réparation" data-en="Quality of the repair">Qualité de la réparation</span><select name="repair" data-score></select></label>
+            <label><span class="v3-hint" data-fr="Accueil et communication" data-en="Welcome and communication">Accueil et communication</span><select name="communication" data-score></select></label>
+            <label><span class="v3-hint" data-fr="Respect du délai annoncé" data-en="Meeting the announced deadline">Respect du délai annoncé</span><select name="deadline" data-score></select></label>
+            <label><span class="v3-hint" data-fr="Rapport qualité-prix" data-en="Value for money">Rapport qualité-prix</span><select name="value" data-score></select></label>
+          </div>
+        </div>
+
+        <label class="v3-field">
+          <span data-fr="VOTRE COMMENTAIRE (FACULTATIF)" data-en="YOUR COMMENT (OPTIONAL)">VOTRE COMMENTAIRE (FACULTATIF)</span>
+          <textarea name="comment" maxlength="3000"></textarea>
+        </label>
+        <p class="v3-hint" data-fr="N'indiquez pas de numéro de téléphone, de plaque ni d'information confidentielle." data-en="Please do not include phone numbers, plate numbers or confidential information.">N'indiquez pas de numéro de téléphone, de plaque ni d'information confidentielle.</p>
+
+        <label class="v3-check">
+          <input type="checkbox" name="consent" id="consent">
+          <span data-fr="J'accepte que ma note et mon commentaire soient publiés sur le site de MECATRO ALPHA. Sans cette case, mon avis reste interne au garage." data-en="I agree that my score and comment may be published on the MECATRO ALPHA website. If unticked, my feedback stays internal to the garage.">J'accepte que ma note et mon commentaire soient publiés sur le site de MECATRO ALPHA. Sans cette case, mon avis reste interne au garage.</span>
+        </label>
+
+        <label class="v3-field" id="nameField" hidden>
+          <span data-fr="NOM AFFICHÉ (FACULTATIF)" data-en="DISPLAYED NAME (OPTIONAL)">NOM AFFICHÉ (FACULTATIF)</span>
+          <input type="text" name="display_name" maxlength="40" autocomplete="off">
+          <span class="v3-hint v3-sub" data-fr="Prénom ou initiales. Vide : « Client vérifié »." data-en="First name or initials. Empty: “Verified customer”.">Prénom ou initiales. Vide : « Client vérifié ».</span>
+        </label>
+
+        <div class="v3-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+        <button class="v3-btn wide" type="submit" id="submitBtn"><span data-fr="ENVOYER MON AVIS" data-en="SEND MY FEEDBACK">ENVOYER MON AVIS</span></button>
+        <p class="v3-msg" id="formMsg" role="alert"></p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="v3-foot">MECATRO ALPHA · BASTOS · YAOUNDÉ</footer>
+  <script src="/config.js"></script><script src="/js/api.js"></script><script src="/js/avis.js"></script>
+</body>
+</html>

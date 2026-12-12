@@ -1,0 +1,155 @@
+/* Styles des pages V3 (avis client et studio QR). S'appuie sur les variables de styles.css. */
+.v3-page{min-height:100vh;display:flex;flex-direction:column}
+.v3-top{display:flex;align-items:center;justify-content:space-between;padding:16px max(18px,calc((100vw - 760px)/2));border-bottom:1px solid var(--line)}
+.v3-top img{width:132px;height:45px;object-fit:cover;border-radius:3px}
+.v3-main{width:min(760px,calc(100% - 36px));margin:34px auto 60px;flex:1}
+.v3-main h1{font:700 clamp(34px,7vw,52px)/.95 var(--display);margin:10px 0 14px}
+.v3-main h1 em{color:var(--red);font-style:normal}
+.v3-lead{color:#b4b6ba;font-size:13px;line-height:1.8;max-width:560px}
+.v3-card{background:#f1f1ef;color:#17181b;padding:26px 24px;margin-top:26px}
+.v3-card h2{font:700 22px var(--display);letter-spacing:.4px;margin:0 0 6px}
+.v3-hint{font-size:11px;color:#666;line-height:1.6;margin:0 0 14px}
+.v3-field>span.v3-sub,.v3-criteria .v3-hint{margin:8px 0 6px;font-weight:400;letter-spacing:0;text-transform:none;font-size:11px}
+.v3-context{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.v3-context span{border:1px solid var(--line);padding:7px 11px;font-size:11px;color:#d5d6d8}
+.v3-field{display:block;margin:20px 0 0}
+.v3-field>span,.v3-legend{display:block;font-size:10px;font-weight:800;letter-spacing:1px;margin-bottom:9px;text-transform:uppercase}
+.v3-card textarea,.v3-card input[type=text],.v3-card input[type=email],.v3-card input[type=password],.v3-card select{width:100%;border:1px solid #cfcfcc;background:#fff;color:#17181b;padding:12px;font-size:13px;border-radius:0}
+.v3-card textarea{min-height:110px;resize:vertical}
+.v3-card :focus-visible,.v3-page button:focus-visible,.v3-page a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+fieldset.v3-score{border:0;padding:0;margin:8px 0 0}
+.v3-scale{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.v3-scale label{position:relative;display:block}
+.v3-scale input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.v3-scale span{display:grid;place-items:center;height:44px;border:1px solid #cfcfcc;background:#fff;font:700 17px var(--display)}
+.v3-scale input:checked+span{background:var(--red);border-color:var(--red);color:#fff}
+.v3-scale input:focus-visible+span{outline:2px solid #17181b;outline-offset:2px}
+.v3-scale-ends{display:flex;justify-content:space-between;font-size:10px;color:#777;margin-top:6px}
+.v3-criteria{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.v3-check{display:flex;gap:10px;align-items:flex-start;font-size:12px;line-height:1.6;color:#444;margin-top:18px}
+.v3-check input{accent-color:var(--red);width:17px;height:17px;flex-shrink:0;margin-top:2px}
+.v3-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.v3-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;border:0;background:var(--red);color:#fff;padding:14px 20px;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+.v3-btn:hover{background:#ff5143}.v3-btn[disabled]{opacity:.55;cursor:wait}
+.v3-btn.dark{background:#2b2d32}.v3-btn.dark:hover{background:#3a3d43}
+.v3-btn.small{padding:9px 12px;font-size:10px}
+.v3-btn.wide{width:100%;margin-top:22px}
+.v3-msg{font-size:12px;font-weight:700;color:#b72c22;margin:14px 0 0;min-height:1em}
+.v3-state{border:1px solid var(--line);background:var(--panel);padding:26px 24px;margin-top:26px}
+.v3-state h2{font:700 26px var(--display);margin:0 0 8px}.v3-state p{color:#b4b6ba;font-size:13px;line-height:1.8;margin:0}
+.v3-lang{border:1px solid var(--line);background:transparent;color:#fff;width:38px;height:38px;border-radius:50%;font-size:11px;cursor:pointer}
+.v3-foot{padding:18px;text-align:center;font-size:10px;color:#6f7278;letter-spacing:1px;border-top:1px solid #25272b}
+[hidden]{display:none!important}
+
+/* Studio QR (back-office) */
+.adm{width:min(1100px,calc(100% - 36px));margin:34px auto 70px}
+.adm h1{font:700 40px var(--display);margin:6px 0 0}
+.adm h2{font:700 26px var(--display);margin:44px 0 6px}
+.adm p.sub{color:#a7a9ae;font-size:12px;line-height:1.7;margin:0 0 16px;max-width:760px}
+.adm-banner{border:1px solid #8b6328;background:#8b63281c;color:#e8c58b;padding:13px 15px;font-size:12px;line-height:1.7;margin-top:18px}
+.adm-banner.ok{border-color:#2f7a4f;background:#2f7a4f22;color:#a9e0bf}
+.adm-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.adm-stat{background:var(--panel);border:1px solid var(--line);padding:18px}
+.adm-stat span{font-size:10px;color:#a7a9ae;letter-spacing:1px;text-transform:uppercase}
+.adm-stat strong{display:block;font:700 38px var(--display);margin-top:8px}
+.adm-grid{display:grid;grid-template-columns:1fr 300px;gap:22px;align-items:start}
+.adm-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.adm-form label{font-size:10px;letter-spacing:1px;color:#a7a9ae;text-transform:uppercase}
+.adm-form input{display:block;width:100%;margin-top:7px;background:#0d0e10;border:1px solid var(--line);color:#fff;padding:11px;font-size:13px}
+.adm-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.adm-end{margin-top:44px}
+.adm-qr{background:#fff;padding:10px;line-height:0}
+.adm-qr svg{width:100%;height:auto;display:block}
+.adm-url{font:12px/1.5 ui-monospace,Consolas,monospace;color:#d5d6d8;background:#0d0e10;border:1px solid var(--line);padding:10px;word-break:break-all;margin-top:10px}
+.adm-note{font-size:11px;color:#a7a9ae;line-height:1.7;margin-top:8px}
+.adm-table{width:100%;border-collapse:collapse;background:var(--panel)}
+.adm-table th,.adm-table td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:12px;vertical-align:top}
+.adm-table th{color:var(--red);font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.adm-table td{color:#ddd}
+.adm-tag{display:inline-block;padding:3px 8px;font-size:10px;font-weight:700;letter-spacing:.5px;border:1px solid var(--line);color:#c9cacd}
+.adm-tag.active{border-color:#2f7a4f;color:#a9e0bf}.adm-tag.warn{border-color:#8b6328;color:#e8c58b}
+.adm-empty{padding:22px;color:#999;font-size:12px;background:var(--panel);border:1px solid var(--line)}
+.adm-once{border:2px solid var(--red);background:var(--panel);padding:20px;margin-top:18px}
+.adm-once h3{font:700 22px var(--display);margin:0 0 6px}
+.adm-review{background:var(--panel);border:1px solid var(--line);padding:16px;margin-top:10px}
+.adm-review p{margin:8px 0;font-size:13px;line-height:1.7;color:#e3e4e6;white-space:pre-wrap;word-break:break-word}
+.adm-review small{color:#a7a9ae;font-size:11px}
+.adm-review textarea{width:100%;background:#0d0e10;border:1px solid var(--line);color:#fff;padding:10px;font-size:12px;min-height:60px;margin-top:8px}
+.adm-login{max-width:420px;margin-top:26px}
+@media(max-width:760px){.adm-grid{grid-template-columns:1fr}.adm-stats{grid-template-columns:1fr 1fr}.adm-form,.v3-criteria{grid-template-columns:1fr}.adm-table{display:block;overflow-x:auto}.v3-scale{grid-template-columns:repeat(5,1fr)}}
+@media print{
+  body *{visibility:hidden}
+  #printable,#printable *{visibility:visible}
+  #printable{position:absolute;left:0;top:0;width:60mm;border:0;background:#fff;color:#000;padding:0;margin:0}
+  #printable .no-print{display:none}
+  #printable h3{color:#000;font-size:11pt}
+}
+
+/* Rubrique publique « Avis clients » (page d'accueil) */
+.reviews{background:#17191d}
+.reviews-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:36px}
+.reviews-summary{text-align:right;white-space:nowrap}
+.reviews-summary strong{display:block;font:700 46px/1 var(--display);color:var(--red)}
+.reviews-summary span{font-size:10px;letter-spacing:1.2px;color:#a7a9ae;text-transform:uppercase}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.review-card{background:var(--panel2);border:1px solid var(--line);padding:22px}
+.review-head{display:flex;align-items:center;gap:14px}
+.review-score{font:700 30px/1 var(--display);color:var(--red)}
+.review-who{display:flex;flex-direction:column;gap:3px}
+.review-who b{font-size:12px}.review-who span{font-size:10px;color:#8f9196}
+.review-text{font-size:12px;line-height:1.8;color:#d0d1d4;margin:16px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.review-reply{border-left:2px solid var(--red);padding-left:12px;margin-top:16px}
+.review-reply small{font-size:8px;letter-spacing:1.3px;color:var(--red);font-weight:800}
+.review-reply p{font-size:11px;line-height:1.7;color:#a9aaae;margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:850px){.reviews-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.reviews-head{display:block}.reviews-summary{text-align:left;margin-top:20px}.reviews-grid{grid-template-columns:1fr}}
+
+/* Back-office : navigation, formulaires et facture imprimable */
+.adm-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.adm-nav a{border:1px solid var(--line);padding:9px 14px;font-size:11px;font-weight:700;letter-spacing:.6px;color:#c9cacd}
+.adm-nav a[aria-current=page]{background:var(--red);border-color:var(--red);color:#fff}
+.adm-form.three{grid-template-columns:repeat(3,1fr)}
+.adm-form select,.adm-form textarea,.adm-table select,.adm-lines input,.adm-lines select{display:block;width:100%;margin-top:7px;background:#0d0e10;border:1px solid var(--line);color:#fff;padding:11px;font-size:13px}
+.adm-table select{margin-top:0;padding:7px;font-size:12px;min-width:150px}
+.adm-panel{background:var(--panel);border:1px solid var(--line);padding:20px;margin-top:12px}
+.adm-panel h3{font:700 20px var(--display);margin:0 0 12px}
+.adm-lines{width:100%;border-collapse:collapse}
+.adm-lines th{font-size:10px;letter-spacing:1px;color:#a7a9ae;text-align:left;padding:0 6px 4px 0;text-transform:uppercase}
+.adm-lines td{padding:0 6px 6px 0;vertical-align:top}
+.adm-lines input,.adm-lines select{margin-top:0}
+.adm-lines td.amount{text-align:right;white-space:nowrap;padding-top:11px;font-size:13px;min-width:110px}
+.adm-total{text-align:right;font-size:13px;line-height:1.9;margin-top:10px}
+.adm-total strong{font:700 26px var(--display)}
+.inv-sheet{background:#fff;color:#111;padding:28px;margin-top:12px;font-size:12px;line-height:1.6}
+.inv-sheet h3{font:700 26px var(--display);margin:0;color:#111}
+.inv-top{display:flex;justify-content:space-between;gap:20px;border-bottom:2px solid #111;padding-bottom:14px}
+.inv-top p{margin:2px 0}
+.inv-meta{text-align:right}
+.inv-parties{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:18px 0}
+.inv-parties small,.inv-qr small{display:block;font-size:9px;letter-spacing:1px;color:#666;text-transform:uppercase;font-weight:700}
+.inv-table{width:100%;border-collapse:collapse}
+.inv-table th{font-size:9px;letter-spacing:1px;text-transform:uppercase;text-align:left;border-bottom:1px solid #111;padding:6px 4px}
+.inv-table td{border-bottom:1px solid #ddd;padding:7px 4px;vertical-align:top}
+.inv-table .num{text-align:right;white-space:nowrap}
+.inv-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-top:18px}
+.inv-qr{display:flex;gap:12px;align-items:center;max-width:330px}
+.inv-qr .adm-qr{width:34mm;flex-shrink:0;padding:0}
+.inv-totals{min-width:230px}
+.inv-totals div{display:flex;justify-content:space-between;gap:20px;padding:3px 0}
+.inv-totals .grand{border-top:2px solid #111;margin-top:6px;padding-top:8px;font-weight:800;font-size:15px}
+.inv-stamp{display:inline-block;border:2px solid #b72c22;color:#b72c22;padding:2px 10px;font-weight:800;letter-spacing:1px;margin-top:6px}
+.inv-legal{margin-top:18px;font-size:10px;color:#555}
+@media(max-width:760px){.adm-form.three{grid-template-columns:1fr}.inv-parties{grid-template-columns:1fr}.inv-bottom{flex-direction:column;align-items:stretch}.adm-lines{display:block;overflow-x:auto}}
+@media print{
+  @page{margin:14mm}
+  #printable.inv-sheet{position:absolute;left:0;top:0;width:100%;padding:0;margin:0}
+}
+.adm-form.one{grid-template-columns:1fr;margin-top:12px}
+.adm-form.narrow{grid-template-columns:1fr;max-width:260px;margin-top:16px}
+
+/* Carnet d'entretien */
+.adm-state{display:inline-block;border:1px solid var(--line);padding:3px 8px;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#c9cacd;white-space:nowrap}
+.adm-state.overdue{background:var(--red);border-color:var(--red);color:#fff}
+.adm-state.upcoming{border-color:#e0a030;color:#e0a030}
+.adm-state.ok,.adm-state.completed{border-color:#4caf7a;color:#4caf7a}
+.adm-table td select+.v3-btn{margin-top:6px}

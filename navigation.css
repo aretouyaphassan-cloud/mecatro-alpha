@@ -1,0 +1,95 @@
+/* Navigation générale (barre du bas), repère de section, bouton Contact, barre des services.
+   Couleurs MECATRO ALPHA : #1A1A1A, rouge #E63926, blanc. */
+:root{--nav-h:68px;--safe-b:env(safe-area-inset-bottom,0px)}
+
+/* ---- barre générale : mobile et tablette ---- */
+.gnav{position:fixed;z-index:900;left:10px;right:10px;bottom:calc(10px + var(--safe-b));display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px;border-radius:24px;background:rgba(26,26,26,.9);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.1);box-shadow:0 18px 40px rgba(0,0,0,.35);overflow:hidden}
+.gnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:54px;border-radius:18px;color:#cfcfcf;text-decoration:none;font:800 10.5px/1.1 var(--font,Manrope,sans-serif);letter-spacing:.01em;text-transform:uppercase;transition:background .25s,color .25s}
+.gnav a i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%}
+.gnav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gnav a.on{background:#fff;color:#1A1A1A}
+.gnav a.on i{background:#E63926;color:#fff}
+.gnav a:focus-visible{outline:2px solid #E63926;outline-offset:2px}
+.gnav-progress{position:absolute;left:18px;right:18px;top:0;height:2px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden}
+.gnav-progress i{display:block;height:100%;background:#E63926;transform-origin:left;transform:scaleX(0)}
+.svc-bar{display:none!important}                      /* ancienne barre, remplacée */
+body.has-gnav{padding-bottom:calc(var(--nav-h) + 30px + var(--safe-b))}
+@media (min-width:981px){
+  .gnav{display:none}
+  body.has-gnav{padding-bottom:0}
+}
+
+/* ---- repère « 02 / 04 · Section » ---- */
+.gstep{position:fixed;z-index:899;left:14px;bottom:calc(var(--nav-h) + 26px + var(--safe-b));display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:999px;background:rgba(26,26,26,.88);color:#fff;font:700 11px/1 var(--font,Manrope,sans-serif);letter-spacing:.06em;text-transform:uppercase;box-shadow:0 10px 24px rgba(0,0,0,.25);opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;pointer-events:none;max-width:calc(100vw - 150px)}
+.gstep.show{opacity:1;transform:none}
+.gstep-n{color:#E63926;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gstep-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gstep-dots{display:flex;gap:4px}
+.gstep-dots i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.25)}
+.gstep-dots i.on{background:#E63926}
+@media (min-width:981px){.gstep{left:24px;bottom:24px;font-size:12px;padding:10px 14px}}
+
+/* ---- boutons flottants : WhatsApp (inchangé) et Contact, empilés à droite ---- */
+.whatsapp-float{bottom:calc(var(--nav-h) + 26px + var(--safe-b))!important}
+.contact-fab{position:fixed;z-index:901;right:16px;bottom:calc(var(--nav-h) + 86px + var(--safe-b));display:flex;align-items:center;gap:8px;height:46px;padding:0 16px 0 8px;border:0;border-radius:999px;background:#1A1A1A;color:#fff;font:800 13px/1 var(--font,Manrope,sans-serif);cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.25);transition:opacity .3s,transform .3s}
+.contact-fab i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#E63926}
+.contact-fab svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linejoin:round}
+.contact-fab:focus-visible{outline:2px solid #E63926;outline-offset:3px}
+body.hero-on .contact-fab{opacity:0;pointer-events:none;transform:translateY(12px)}
+@media (min-width:981px){
+  .whatsapp-float{bottom:24px!important}
+  .contact-fab{right:24px;bottom:86px}
+}
+.contact-sheet{position:fixed;z-index:960;right:12px;bottom:calc(var(--nav-h) + 142px + var(--safe-b));width:min(340px,calc(100vw - 24px));padding:16px;border-radius:22px;background:#1A1A1A;color:#fff;border:1px solid rgba(255,255,255,.1);box-shadow:0 24px 60px rgba(0,0,0,.45);font-family:var(--font,Manrope,sans-serif)}
+.contact-sheet[hidden]{display:none}
+@media (min-width:981px){.contact-sheet{right:24px;bottom:142px}}
+.cs-head{display:flex;justify-content:space-between;align-items:center}
+.cs-head strong{font:800 18px/1 var(--display,'Barlow Condensed',sans-serif);letter-spacing:.04em}
+.cs-close{width:34px;height:34px;border-radius:50%;border:0;background:#2a2a2a;color:#fff;font-size:20px;cursor:pointer}
+.cs-sub{margin:6px 0 12px;color:#a9a9a9;font-size:12.5px}
+.cs-row{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid rgba(255,255,255,.08)}
+.cs-row b{flex:1;font-size:15px;font-variant-numeric:tabular-nums}
+.cs-row a{padding:8px 11px;border-radius:999px;background:#2a2a2a;color:#fff;font-size:12px;font-weight:800;text-decoration:none}
+.cs-row a.cs-wa{background:#1fa855}
+.cs-mail,.cs-page{display:block;padding:11px 0 0;color:#fff;font-weight:700;font-size:14px;text-decoration:none;border-top:1px solid rgba(255,255,255,.08);margin-top:4px}
+.cs-page{color:#ff7a6b}
+
+/* ---- barre des 5 services, dans la section Services de l'accueil ---- */
+.svc-chips{position:sticky;top:76px;z-index:20;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 0;margin:0 0 18px;background:linear-gradient(var(--paper,#f1f1f3) 70%,transparent)}
+.svc-chips::-webkit-scrollbar{display:none}
+.svc-chips a{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:#fff;border:1px solid rgba(0,0,0,.08);color:#1A1A1A;font:800 12px/1 var(--font,Manrope,sans-serif);letter-spacing:.05em;text-transform:uppercase;text-decoration:none}
+.svc-chips a b{color:#E63926;font-variant-numeric:tabular-nums}
+.svc-chips a:hover{border-color:#1A1A1A}
+
+/* ---- page Contact & Localisation ---- */
+.loc-banner{position:relative;background:#121213;line-height:0}
+.loc-banner-v{display:block;width:100%;height:auto;aspect-ratio:4/5;max-height:calc(100svh - 70px);object-fit:cover;background:#121213 center/cover}
+@media (min-width:821px){.loc-banner-v{aspect-ratio:16/9;max-height:calc(100vh - 90px)}}
+.loc-banner-bar{position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;padding:18px clamp(16px,4vw,48px) 20px;line-height:1.2;background:#121213;border-top:1px solid rgba(255,255,255,.06)}
+.loc-banner-bar h1{margin:0;color:#fff;font:800 clamp(28px,5vw,58px)/1 var(--display,'Barlow Condensed',sans-serif);text-transform:uppercase;letter-spacing:.01em}
+.loc-banner-cta{color:#fff;font:800 12px/1 var(--font,Manrope,sans-serif);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:12px 16px;border-radius:999px;background:#E63926}
+.loc-card-wrap{padding:clamp(28px,5vw,64px) 0;scroll-margin-top:84px}
+.loc-card{background:#1A1A1A;color:#fff;border-radius:28px;padding:clamp(22px,4vw,44px);box-shadow:0 30px 60px rgba(0,0,0,.14)}
+.loc-card .eyebrow{color:#E63926}
+.loc-card h2{margin:4px 0 2px;color:#fff;font:800 clamp(34px,5vw,56px)/1 var(--display,'Barlow Condensed',sans-serif);letter-spacing:.02em}
+.loc-card-sub{margin:0 0 22px;color:#a9a9a9}
+.loc-facts{display:grid;gap:0;margin:0 0 22px}
+.loc-fact{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:14px 0;border-top:1px solid rgba(255,255,255,.1)}
+.loc-fact dt{color:#8f8f8f;font:800 11px/1.6 var(--font,Manrope,sans-serif);letter-spacing:.12em;text-transform:uppercase}
+.loc-fact dd{margin:0;font-size:16px;line-height:1.5}
+.loc-fact dd a{color:#fff}
+.loc-code{color:#ff7a6b;letter-spacing:.04em}
+.loc-phone{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px}
+.loc-phone b{min-width:170px;font-variant-numeric:tabular-nums}
+.loc-phone .chip{padding:7px 12px;border-radius:999px;background:#2a2a2a;color:#fff;font-size:12px;font-weight:800;text-decoration:none}
+.loc-phone .chip-wa{background:#1fa855}
+@media (max-width:640px){.loc-fact{grid-template-columns:1fr;gap:4px}.loc-phone b{min-width:0;width:100%}}
+.loc-actions{display:flex;flex-wrap:wrap;gap:10px}
+.loc-card .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+.loc-card .btn-ghost:hover{border-color:#fff;color:#fff}
+.loc-note{margin:12px 0 0;color:#9a9a9a;font-size:13px}
+.loc-card .loc-quick{margin-top:26px;grid-template-columns:repeat(3,1fr)}
+@media (max-width:820px){.loc-card .loc-quick{grid-template-columns:1fr}}
+.iti-map{position:relative}
+.iti-fallback{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;padding:20px;background:#1A1A1A;color:#fff}
+.iti-fallback[hidden]{display:none}
