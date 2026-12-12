@@ -1,12 +1,12 @@
 /* MECATRO ALPHA — bannière d'accueil : plein écran sans bordure, rétrécie au défilement, toujours animée */
-.showroom{position:relative;height:calc(100svh - 82px + 42svh);background:#0c0d10}
-.sr-frame{--p:0;position:sticky;top:82px;height:calc(100svh - 82px);min-height:560px;overflow:hidden;isolation:isolate;
+.showroom{position:relative;height:calc(100vh - 82px + 42vh);height:calc(100svh - 82px + 42svh);background:#0c0d10}
+.sr-frame{--p:0;position:sticky;top:82px;height:calc(100vh - 82px);height:calc(100svh - 82px);min-height:560px;overflow:hidden;isolation:isolate;
   background:radial-gradient(120% 90% at 62% 30%,#1f2226 0%,#121417 46%,#0a0b0d 100%);
   transform:scale(calc(1 - .08 * var(--p)));transform-origin:50% 0;border-radius:calc(var(--p) * 30px);will-change:transform}
-.sr-frame:after{content:'';position:absolute;inset:auto 0 0;height:140px;background:linear-gradient(transparent,#0a0b0dcc);pointer-events:none;z-index:1}
+.sr-frame:after{content:'';position:absolute;top:auto;right:0;bottom:0;left:0;inset:auto 0 0;height:140px;background:linear-gradient(transparent,#0a0b0dcc);pointer-events:none;z-index:1}
 
 /* Fond : logo en grand (comme un titre d'affiche) et slogan, discrets mais toujours présents */
-.showroom-backdrop{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6vw;pointer-events:none;z-index:0;opacity:0;transition:opacity 1.4s ease .2s}
+.showroom-backdrop{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6vw;pointer-events:none;z-index:0;opacity:0;transition:opacity 1.4s ease .2s}
 .showroom[data-state=show] .showroom-backdrop,.showroom.logo-fly .showroom-backdrop{opacity:1}
 .showroom.logo-fly .showroom-backdrop{transition:none}
 .showroom-backdrop img{width:min(80vw,1120px);opacity:.09;filter:saturate(.5);animation:breathe 14s ease-in-out infinite}
@@ -14,11 +14,11 @@
 @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
 
 /* Intro : la bâche s'envole et découvre le logo */
-.unveil{position:absolute;inset:0;z-index:6;background:#0a0f11;transition:opacity 1.2s ease,visibility 1.2s}
+.unveil{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;z-index:6;background:#0a0f11;transition:opacity 1.2s ease,visibility 1.2s}
 .showroom[data-state=show] .unveil{opacity:0;visibility:hidden}
 .unveil-stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);container-type:inline-size}
 .unveil-stage video{display:block;width:100%;height:100%;object-fit:cover}
-.unveil-reveal{position:absolute;inset:0;clip-path:inset(0 100% 0 0)}
+.unveil-reveal{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;clip-path:inset(0 100% 0 0)}
 .logo-fly .unveil-logo{visibility:hidden}
 .unveil-patch{position:absolute;left:19.7%;top:23.5%;width:60.6%;height:72%;background:radial-gradient(60% 55% at 50% 0%,#1c1e1e,transparent),linear-gradient(180deg,#191b1b 0%,#131617 13%,#0a0e10 36%,#0b1113 70%,#0f1517 100%);
   -webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 92%,transparent);-webkit-mask-composite:source-in;
@@ -32,17 +32,17 @@
 
 /* Zone visuelle : vidéo de montage OU studio 3D */
 .sr-visual{position:absolute;z-index:1;right:0;top:0;bottom:92px;width:62%}
-.sr-film,.sr-stage{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility .8s}
+.sr-film,.sr-stage{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility .8s}
 .showroom[data-state=show][data-mode=film] .sr-film,.showroom[data-state=show][data-mode="3d"] .sr-stage{opacity:1;visibility:visible}
 .sr-film{display:flex;align-items:center;justify-content:center}
 .sr-film video{height:94%;aspect-ratio:9/16;object-fit:cover;display:block;
   -webkit-mask-image:radial-gradient(58% 54% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(58% 54% at 50% 50%,#000 62%,transparent 100%)}
 .showroom[data-mode=film] .sr-film video{animation:filmIn 1.4s cubic-bezier(.2,.7,.2,1) both}
 @keyframes filmIn{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
-.sr-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.sr-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.sr-stage canvas{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;width:100%;height:100%;display:block}
+.sr-lines{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .sr-lines path{fill:none;stroke:#ffffff70;stroke-width:1;stroke-dasharray:3 4;opacity:0;transition:opacity .5s}
-.sr-cards{position:absolute;inset:0;pointer-events:none}
+.sr-cards{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;pointer-events:none}
 .sr-card{position:absolute;width:min(210px,30%);padding:13px 15px 14px;background:linear-gradient(150deg,#ffffff16,#ffffff08);border:1px solid #ffffff24;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:14px;opacity:0;transform:translateY(14px) scale(.96)}
 .sr-card small{display:block;font-size:8.5px;letter-spacing:1.7px;text-transform:uppercase;color:var(--accent);font-weight:800;margin-bottom:6px}
 .sr-card b{display:block;font-size:12.5px;line-height:1.4;color:#f1f1ef;font-weight:600}
@@ -62,7 +62,7 @@
 .no-3d .sr-lines,.no-3d .sr-dot{display:none}
 
 /* Texte des marques */
-.showcase{position:absolute;inset:0;z-index:2;display:grid;grid-template-rows:1fr auto auto;padding:34px max(24px,calc((100vw - 1160px)/2)) 18px;pointer-events:none;opacity:0;transition:opacity 1s ease .4s}
+.showcase{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;z-index:2;display:grid;grid-template-rows:1fr auto auto;padding:34px max(24px,calc((100vw - 1160px)/2)) 18px;pointer-events:none;opacity:0;transition:opacity 1s ease .4s}
 .showroom[data-state=show] .showcase{opacity:calc(1 - .25 * var(--p))}
 .showcase>*{pointer-events:auto}
 .showcase-slides{display:grid;align-items:center;min-height:0;pointer-events:none}
@@ -99,7 +99,7 @@
 .show-tab .brand-word{font-size:9px;letter-spacing:.1em}
 .show-tab span{font-size:10px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .show-tab i{grid-column:1/-1;height:2px;background:#ffffff1f;position:relative;overflow:hidden}
-.show-tab b{position:absolute;inset:0 auto 0 0;width:0;background:var(--accent)}
+.show-tab b{position:absolute;top:0;right:auto;bottom:0;left:0;inset:0 auto 0 0;width:0;background:var(--accent)}
 .showcase-pause{all:unset;cursor:pointer;width:34px;height:34px;border:1px solid #ffffff26;border-radius:50%;display:grid;place-items:center;flex-shrink:0;opacity:.7}
 .showcase-pause svg{width:12px;height:12px;fill:#fff}
 .showcase-pause:hover{border-color:var(--accent);opacity:1}
@@ -108,8 +108,8 @@
 
 /* Tablette et téléphone */
 @media(max-width:850px){
-  .showroom{height:calc(100svh - 116px + 36svh)}
-  .sr-frame{top:116px;height:calc(100svh - 116px);min-height:500px}
+  .showroom{height:calc(100vh - 116px + 36vh);height:calc(100svh - 116px + 36svh)}
+  .sr-frame{top:116px;height:calc(100vh - 116px);height:calc(100svh - 116px);min-height:500px}
 }
 @media(max-width:760px){
   .sr-visual{left:0;width:auto;top:0;bottom:auto;height:47%}

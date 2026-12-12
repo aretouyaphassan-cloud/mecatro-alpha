@@ -5,8 +5,8 @@
 
 /* ---------- 1. Vitrine ---------- */
 .showroom .ph-car{left:44%;width:min(72%,800px)}
-.sr-cards.one-side{inset:auto;right:1.5%;top:50%;bottom:auto;left:auto;transform:translateY(-54%);display:flex;flex-direction:column;gap:10px;width:min(250px,30%)}
-.sr-cards.one-side .sr-card{position:relative;inset:auto;width:auto;padding:12px 14px;transform:translateX(26px);opacity:0}
+.sr-cards.one-side{top:auto;right:auto;bottom:auto;left:auto;inset:auto;right:1.5%;top:50%;bottom:auto;left:auto;transform:translateY(-54%);display:flex;flex-direction:column;gap:10px;width:min(250px,30%)}
+.sr-cards.one-side .sr-card{position:relative;top:auto;right:auto;bottom:auto;left:auto;inset:auto;width:auto;padding:12px 14px;transform:translateX(26px);opacity:0}
 .sr-cards.one-side.on .sr-card{animation:cardSide .6s cubic-bezier(.2,.8,.2,1) forwards}
 .sr-cards.one-side.on .sr-card-0{animation-delay:.5s}.sr-cards.one-side.on .sr-card-1{animation-delay:.68s}
 .sr-cards.one-side.on .sr-card-2{animation-delay:.86s}.sr-cards.one-side.on .sr-card-3{animation-delay:1.04s}
@@ -104,7 +104,7 @@ body{padding-bottom:84px}
   .showroom .showcase{padding-bottom:92px}
   .showroom .showcase-bar{margin-right:0}
 }@media (max-width:850px){
-  .sr-frame{top:62px;height:calc(100svh - 62px)}
+  .sr-frame{top:62px;height:calc(100vh - 62px);height:calc(100svh - 62px)}
   /* sur l'accueil, le bouton WhatsApp s'efface tant que la bannière occupe l'écran (il gênait ses boutons) */
   body.hero-on .whatsapp-float{opacity:0;pointer-events:none;transform:translateY(12px)}
   .whatsapp-float{transition:opacity .3s,transform .3s}

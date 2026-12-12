@@ -48,7 +48,7 @@ a.service-card:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
 .loc-banner-cta{background:var(--red)}
 
 /* ---- carte : fond neutre derrière l'iframe pendant le chargement ---- */
-.iti-wait{position:absolute;inset:0;z-index:0;display:grid;place-items:center;background:#1c1d20 repeating-linear-gradient(135deg,transparent 0 22px,rgba(255,255,255,.025) 22px 44px);color:rgba(255,255,255,.55);font:700 12px/1 var(--font);letter-spacing:.14em;text-transform:uppercase}
+.iti-wait{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;z-index:0;display:grid;place-items:center;background:#1c1d20 repeating-linear-gradient(135deg,transparent 0 22px,rgba(255,255,255,.025) 22px 44px);color:rgba(255,255,255,.55);font:700 12px/1 var(--font);letter-spacing:.14em;text-transform:uppercase}
 .iti-wait[hidden]{display:none}
 .iti-map iframe{z-index:1}
 .iti-fallback{z-index:2}
