@@ -1,6 +1,6 @@
-/* Section « Localisation & Itinéraire » : carte Google Maps intégrée, tracé d'itinéraire dans la page
-   (départ saisi ou position actuelle), et QR code de localisation dans une fenêtre modale.
-   Rien ne quitte la page : la carte est un <iframe> dont on change seulement l'adresse. */
+/* Section Carte de la page Contact & Localisation : vidéo du trajet, carte Google Maps intégrée (consultation),
+   QR code de localisation et photo de l'entrée dans des fenêtres modales.
+   L'itinéraire se fait dans Google Maps (bouton « ITINÉRAIRE VERS LE GARAGE ») : aucun tracé maison, aucune position demandée ici. */
 (() => {
   // Vidéo du trajet : version verticale sur téléphone, 16:9 sur ordinateur ; lecture seulement quand elle est visible.
   document.querySelectorAll('.iti-film-v').forEach(v => {
@@ -21,60 +21,16 @@
   if (!root) return;
   const DEST = 'VGV8+XV2, Yaoundé';
   const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
-  const T = {
-    fr: { route: 'Itinéraire affiché depuis', here: 'votre position actuelle', locating: 'Recherche de votre position…',
-      denied: 'Position refusée ou indisponible. Saisissez votre point de départ.', nogeo: 'Votre navigateur ne permet pas la géolocalisation.',
-      empty: 'Indiquez un point de départ (quartier, rue, repère).', reset: 'Carte recentrée sur le garage.' },
-    en: { route: 'Route shown from', here: 'your current location', locating: 'Finding your location…',
-      denied: 'Location refused or unavailable. Type your starting point.', nogeo: 'Your browser does not support geolocation.',
-      empty: 'Enter a starting point (district, street, landmark).', reset: 'Map centred on the garage.' }
-  };
-  const map = root.querySelector('#itiMap'), form = root.querySelector('#itiForm'), input = form.elements.depart;
-  const status = root.querySelector('#itiStatus'), reset = root.querySelector('#itiReset');
-  const say = (msg, busy) => { status.textContent = msg; status.classList.toggle('busy', !!busy); };
-  const hl = () => (L() === 'en' ? 'en' : 'fr');
-  const placeUrl = () => 'https://maps.google.com/maps?q=' + encodeURIComponent(DEST) + '&z=16&hl=' + hl() + '&output=embed';
-  // Format « embed » de Google Maps avec trajet en voiture (!3e0) : départ texte ou coordonnées, arrivée = Plus Code.
-  const enc = s => encodeURIComponent(s).replace(/!/g, '%21').replace(/\*/g, '%2A');
-  const routeUrl = from => {
-    const o = '!4m1!2s' + enc(from); // les coordonnées « lat,lng » passent aussi en texte
-    const inner = '!3e0' + o + '!4m1!2s' + enc(DEST);
-    const n = 5;
-    return 'https://www.google.com/maps/embed?origin=mfe&pb=!1m' + (n + 1) + '!4m' + n + inner + '!3m1!1s' + hl();
-  };
-  const show = url => { map.classList.add('loading'); map.src = url; };
-  map.addEventListener('load', () => map.classList.remove('loading'));
-
-  // Chargement différé : la carte ne se charge que lorsque la section approche de l'écran.
-  const start = () => { if (!map.src) show(placeUrl()); };
+  const map = root.querySelector('#itiMap');
+  const placeUrl = () => 'https://maps.google.com/maps?q=' + encodeURIComponent(DEST) + '&z=16&hl=' + L() + '&output=embed';
+  // La carte n'est chargée que lorsque la section approche de l'écran (économie de données mobiles).
+  const start = () => { if (!map.getAttribute('src')) map.src = placeUrl(); };
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { start(); io.disconnect(); } }, { rootMargin: '400px' });
     io.observe(root);
   } else start();
-
-  let lastFrom = '';
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const from = input.value.trim();
-    if (!from) { say(T[L()].empty); input.focus(); return; }
-    lastFrom = from; show(routeUrl(from.includes('Yaound') ? from : from + ', Yaoundé'));
-    say(T[L()].route + ' « ' + from + ' ».'); reset.hidden = false;
-  });
-  root.querySelector('#itiGeo').addEventListener('click', () => {
-    if (!navigator.geolocation) { say(T[L()].nogeo); return; }
-    say(T[L()].locating, true);
-    navigator.geolocation.getCurrentPosition(p => {
-      const c = p.coords.latitude.toFixed(6) + ',' + p.coords.longitude.toFixed(6);
-      lastFrom = c; input.value = ''; show(routeUrl(c));
-      say(T[L()].route + ' ' + T[L()].here + '.'); reset.hidden = false;
-    }, () => say(T[L()].denied), { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
-  });
-  reset.addEventListener('click', () => { lastFrom = ''; show(placeUrl()); say(T[L()].reset); reset.hidden = true; });
-  // Changement de langue : la carte suit.
-  new MutationObserver(() => {
-    input.placeholder = input.getAttribute('data-' + L() + '-placeholder') || input.placeholder;
-    if (map.src) show(lastFrom ? routeUrl(lastFrom.includes(',') || lastFrom.includes('Yaound') ? lastFrom : lastFrom + ', Yaoundé') : placeUrl());
-  })
+  // Changement de langue : la carte suit (seulement si elle est déjà chargée).
+  new MutationObserver(() => { if (map.getAttribute('src')) map.src = placeUrl(); })
     .observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
   // Fenêtres modales : QR code de localisation et photo agrandie de la façade.

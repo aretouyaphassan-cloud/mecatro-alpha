@@ -1,7 +1,7 @@
 /* Catalogue des pièces — SANS PRIX (première version).
    ⚠ LISTE À VALIDER PAR LE GARAGE : les marques indiquées pour chaque pièce sont une proposition de départ,
    pas un état du stock. Corriger ici : ajouter / retirer des identifiants de marques (voir js/marques.js).
-   brands: 'all' = toutes marques. */
+   brands: 'all' = pièce non liée à une marque (à confirmer selon le véhicule). */
 window.MA_PARTS_CATEGORIES = [
   { id: 'moteur', fr: 'Moteur & filtration', en: 'Engine & filters' },
   { id: 'freinage', fr: 'Freinage', en: 'Brakes' },
@@ -39,6 +39,6 @@ window.MA_PARTS_CATEGORIES = [
     P('pompe-eau', 'climatisation', 'Pompe à eau & thermostat', 'Water pump & thermostat', 'Évite la surchauffe moteur.', 'Prevents engine overheating.', COURANTES),
     P('radiateur', 'climatisation', 'Radiateur', 'Radiator', 'Refroidissement moteur fiable en climat chaud.', 'Reliable engine cooling in hot weather.', COURANTES),
     P('cles', 'cles', 'Clés & télécommandes', 'Keys & remotes', 'Clé, télécommande ou clé mains libres, programmée sur votre véhicule.', 'Key, remote or keyless fob, programmed to your vehicle.', 'all'),
-    P('programmation', 'cles', 'Programmation de clés', 'Key programming', 'Double de clé, perte totale, synchronisation antidémarrage. Toutes marques.', 'Spare key, all keys lost, immobiliser pairing. Every make.', 'all')
+    P('programmation', 'cles', 'Programmation de clés', 'Key programming', 'Double de clé, perte totale, synchronisation antidémarrage. Selon le modèle : demandez-nous.', 'Spare key, all keys lost, immobiliser pairing. Depends on the model: ask us.', 'all')
   ];
 })();

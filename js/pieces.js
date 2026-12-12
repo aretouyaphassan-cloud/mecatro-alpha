@@ -15,9 +15,9 @@
 
   const T = {
     all: { fr: 'Toutes', en: 'All' },
-    anyBrand: { fr: 'Toutes les marques', en: 'All makes' },
+    anyBrand: { fr: 'Filtrer par marque', en: 'Filter by make' },
     avail: { fr: 'Disponible pour', en: 'Available for' },
-    everyMake: { fr: 'Toutes marques', en: 'Every make' },
+    everyMake: { fr: 'Selon le véhicule', en: 'Depends on the vehicle' },
     more: { fr: 'En savoir plus', en: 'Learn more' },
     confirm: { fr: 'Disponibilité à confirmer sur WhatsApp', en: 'Availability confirmed on WhatsApp' },
     search: { fr: 'Rechercher : plaquettes, batterie, clé…', en: 'Search: pads, battery, key…' },

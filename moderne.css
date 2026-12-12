@@ -168,8 +168,8 @@ a.loc-line:hover b{color:#000;text-decoration:underline}
 }
 
 /* ---------- accents : monochrome comme la référence (noir sur fond clair, blanc sur les cadres sombres) */
-:root{--red:#141416}
-.showroom,.keys-band,.footer,.cta-band,.parts-hero,.loc-hero,.unveil{--red:#ffffff}
+:root{--accent:#141416}   /* --red reste le rouge du logo ; --accent est la couleur d'accent selon le fond */
+.showroom,.keys-band,.footer,.cta-band,.parts-hero,.loc-hero,.unveil{--accent:#ffffff}
 h1 em,h2 em,h2 span,h1 span,.section h2 em,.section h2 span{color:#8e9096}
 .showroom h1 em,.showroom h2 em,.parts-hero h1 em,.parts-hero h1 span,.loc-hero h1 span,.keys-band h3 em{color:#ffffff70}
 .pulse{box-shadow:none}

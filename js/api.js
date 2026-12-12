@@ -26,6 +26,9 @@
     }
   }
 
+  // Racine du site = dossier parent de js/api.js (ex. https://….github.io/mecatro-alpha). Pas de location.origin seul.
+  const here = document.currentScript && document.currentScript.src;
+  const root = (here ? new URL('../', here).href : location.origin + '/').replace(/\/$/, '');
   const finalUrl = cfg.siteUrlIsFinal === true && /^https:\/\/[^/]+$/.test(cfg.siteUrl || '');
 
   window.MA = {
@@ -34,7 +37,10 @@
     rpc: (fn, args, opts) => post('/rest/v1/rpc/' + fn, args, opts && opts.token, opts && opts.timeoutMs),
     signIn: (email, password) => post('/auth/v1/token?grant_type=password', { email, password }),
     /* Base des liens encodés dans les QR. */
-    siteBase: () => (finalUrl ? cfg.siteUrl : location.origin),
+    siteBase: () => (finalUrl ? cfg.siteUrl : root),
+    /* Adresses encodées dans les QR : format q.html?c= / avis.html#t=, valable sur tout hébergeur statique. */
+    cardQrUrl: code => (finalUrl ? cfg.siteUrl : root) + '/q.html?c=' + encodeURIComponent(code),
+    reviewQrUrl: token => (finalUrl ? cfg.siteUrl : root) + '/avis.html#t=' + token,
     siteUrlIsFinal: () => finalUrl
   };
 })();
