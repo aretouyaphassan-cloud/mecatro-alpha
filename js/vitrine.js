@@ -361,6 +361,14 @@ function init() {
     e.preventDefault(); scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
     if (!reduce) { if (paused) setPaused(false); visible = true; playIntro(); }
   });
+  // Sécurité réseau : si la vidéo en cours n'avance plus du tout pendant 8 s, la bannière passe à la suite au lieu de rester figée.
+  let seen = -1, since = 0;
+  setInterval(() => {
+    const v = phase === 'intro' ? introVideo : MODELS[current] && MODELS[current].film ? film : null;
+    if (!v || paused || !visible || document.hidden || v.ended) { since = 0; return; }
+    if (v.currentTime !== seen) { seen = v.currentTime; since = 0; return; }
+    if (++since >= 8) { since = 0; phase === 'intro' ? go(0) : next(); }
+  }, 1000);
   if (reduce || qs.has('sans-intro') || asked) { hero.dataset.state = 'show'; started = true; go(asked ? Math.min(MODELS.length - 1, asked - 1) : 0); }
   else playIntro();
   if (studio) MODELS.forEach(m => m.angles && studio.preload(m.angles[0])); // prépare les photos pendant l'intro
