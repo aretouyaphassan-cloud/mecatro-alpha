@@ -17,6 +17,17 @@
       if (x.isIntersecting) v.play().catch(() => {}); else v.pause();
     }), { threshold: 0.25 }).observe(v);
   });
+  // Bouton de son : les navigateurs imposent un départ muet ; au clic, la vidéo reprend du début avec la voix, jusqu'à la fin.
+  document.querySelectorAll('.vson').forEach(w => {
+    const v = w.querySelector('video'), b = w.querySelector('.vson-b'), t = b.querySelector('span');
+    const set = on => {
+      v.muted = !on; v.loop = !on; b.setAttribute('aria-pressed', on);
+      t.dataset.fr = on ? 'Couper le son' : 'Écouter'; t.dataset.en = on ? 'Mute' : 'Play sound';
+      t.textContent = document.documentElement.lang === 'en' ? t.dataset.en : t.dataset.fr;
+    };
+    b.addEventListener('click', () => { const on = v.muted; set(on); if (on) { v.currentTime = 0; v.play().catch(() => {}); } });
+    v.addEventListener('ended', () => { set(false); v.play().catch(() => {}); });
+  });
   const root = document.getElementById('itineraire');
   if (!root) return;
   const DEST = 'VGV8+XV2, Yaoundé';

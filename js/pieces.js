@@ -19,8 +19,12 @@
     avail: { fr: 'Disponible pour', en: 'Available for' },
     everyMake: { fr: 'Selon le véhicule', en: 'Depends on the vehicle' },
     more: { fr: 'En savoir plus', en: 'Learn more' },
-    confirm: { fr: 'Disponibilité à confirmer sur WhatsApp', en: 'Availability confirmed on WhatsApp' },
     search: { fr: 'Rechercher : plaquettes, batterie, clé…', en: 'Search: pads, battery, key…' },
+    close: { fr: 'Retour', en: 'Back' },
+    details: { fr: 'Détails de la pièce', en: 'Part details' },
+    price: { fr: 'Prix et disponibilité', en: 'Price and availability' },
+    onWa: { fr: 'Sur WhatsApp', en: 'On WhatsApp' },
+    illus: { fr: 'Photo d\'illustration :', en: 'Illustration photo:' },
     none: { fr: 'Aucune pièce ne correspond. Écrivez-nous : nous la cherchons pour vous.', en: 'No matching part. Message us: we will look for it.' },
     count: { fr: n => n + ' pièce' + (n > 1 ? 's' : ''), en: n => n + ' part' + (n > 1 ? 's' : '') },
     msg: {
@@ -40,7 +44,7 @@
   const icon = c => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (ICON[c] || ICON.moteur) + '"/></svg>';
 
   const params = new URLSearchParams(location.search);
-  let cat = 'all', brand = brands[params.get('marque')] ? params.get('marque') : '', query = '';
+  let cat = cats.some(c => c.id === params.get('cat')) ? params.get('cat') : 'all', brand = brands[params.get('marque')] ? params.get('marque') : '', query = params.get('q') || '';
 
   function renderControls() {
     const l = L();
@@ -58,29 +62,40 @@
       (!q || norm(p.fr + ' ' + p.en + ' ' + p.dfr + ' ' + p.den).includes(q)));
     count.textContent = T.count[l](list.length);
     if (!list.length) { grid.innerHTML = '<p class="parts-empty">' + T.none[l] + '</p>'; return; }
-    grid.innerHTML = list.map((p, i) => {
-      const catName = (cats.find(c => c.id === p.cat) || {})[l] || '';
-      let chipsHtml;
-      if (p.brands === 'all') chipsHtml = '<span class="pb pb-all">' + T.everyMake[l] + '</span>';
-      else {
-        const order = brand ? [brand, ...p.brands.filter(b => b !== brand)] : p.brands, shown = order.slice(0, 8);
-        chipsHtml = shown.map(b => '<span class="pb' + (b === brand ? ' on' : '') + '">' + esc(bname(b)) + '</span>').join('') +
-          (order.length > 8 ? '<span class="pb pb-more">+' + (order.length - 8) + '</span>' : '');
-      }
-      const href = 'https://wa.me/' + number + '?text=' + encodeURIComponent(T.msg[l](p[l], brand ? bname(brand) : ''));
-      return '<article class="part-card" style="--i:' + i + '">' +
-        '<div class="part-top"><span class="part-icon">' + icon(p.cat) + '</span><span class="part-cat">' + esc(catName) + '</span></div>' +
-        '<h3>' + esc(p[l]) + '</h3><p>' + esc(l === 'en' ? p.den : p.dfr) + '</p>' +
-        '<div class="part-brands"><span class="part-label">' + T.avail[l] + '</span><div class="pbs">' + chipsHtml + '</div></div>' +
-        '<a class="btn btn-red part-btn" target="_blank" rel="noopener" href="' + href + '">' + T.more[l] + ' ↗</a>' +
-        '<small class="part-note">' + T.confirm[l] + '</small></article>';
-    }).join('');
+    grid.innerHTML = list.map((p, i) =>
+      '<button type="button" class="pcard" data-id="' + p.id + '" style="--i:' + i + '"><span class="pcard-ph' + (IMG[p.id] && IMG[p.id].cut ? ' cut' : '') + '">' + pic(p) +
+      '</span><span class="pcard-b"><b>' + esc(p[l]) + '</b><small>' + esc(catName(p.cat)) + '</small></span></button>').join('');
   }
+
+  // Fiche d'une pièce (feuille blanche sur la photo). Aucun prix : le bouton ouvre WhatsApp, le client envoie lui-même.
+  const IMG = window.MA_PART_IMG || {};
+  const pic = p => (IMG[p.id] ? '<img src="assets/pieces/' + p.id + '.webp" alt="" loading="lazy" decoding="async">' : icon(p.cat));
+  const catName = c => (cats.find(x => x.id === c) || {})[L()] || '';
+  const sheet = document.getElementById('partSheet');
+  let openId = '';
+  function showSheet(id) {
+    const p = parts.find(x => x.id === id), l = L(), m = IMG[id]; if (!p) return;
+    openId = id;
+    const href = 'https://wa.me/' + number + '?text=' + encodeURIComponent(T.msg[l](p[l], brand ? bname(brand) : ''));
+    const order = p.brands === 'all' ? [] : brand ? [brand, ...p.brands.filter(b => b !== brand)] : p.brands;
+    sheet.innerHTML = '<div class="pd-ph' + (m && m.cut ? ' cut' : '') + '">' + pic(p) + '<button class="pd-x" type="button" aria-label="' + T.close[l] + '">←</button></div><div class="pd-s">' +
+      '<h2 id="pdTitle">' + esc(p[l]) + '</h2><p>' + esc(catName(p.cat)) + '</p><h3>' + T.details[l] + '</h3><p>' + esc(l === 'en' ? p.den : p.dfr) + '</p>' +
+      '<h3>' + T.avail[l] + '</h3>' + (order.length ? '<div class="pd-brands">' + order.map(b => '<span class="pd-m" title="' + esc(bname(b)) + '">' + ((window.MA_brand3d && MA_brand3d(b)) || esc(bname(b))) + '</span>').join('') + '</div>' : '<p>' + T.everyMake[l] + '</p>') +
+      '<div class="pd-foot"><div><small>' + T.price[l] + '</small>' + T.onWa[l] + '</div><a class="btn btn-red" target="_blank" rel="noopener" href="' + href + '">' + T.more[l] + '</a></div>' +
+      (m ? '<small class="pd-cr">' + T.illus[l] + ' <a href="credits.html">' + esc(m.by) + ', ' + esc(m.lic) + '</a></small>' : '') + '</div>';
+    if (!sheet.open) sheet.showModal();
+    sheet.scrollTop = 0;
+  }
+  grid.addEventListener('click', e => { const c = e.target.closest('.pcard'); if (c) showSheet(c.dataset.id); });
+  sheet.addEventListener('click', e => { if (e.target === sheet || e.target.closest('.pd-x')) sheet.close(); });
+  const filterBtn = document.getElementById('partFilter'), tools = filterBtn.closest('.parts-tools');
+  const setFilter = o => { tools.classList.toggle('open', o); filterBtn.setAttribute('aria-expanded', o); };
+  filterBtn.addEventListener('click', () => setFilter(!tools.classList.contains('open')));
 
   chips.addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (!b) return; cat = b.dataset.cat; renderControls(); render(); });
   sel.addEventListener('change', () => { brand = sel.value; const u = new URL(location.href); brand ? u.searchParams.set('marque', brand) : u.searchParams.delete('marque'); history.replaceState(null, '', u); render(); });
   search.addEventListener('input', () => { query = search.value; render(); });
-  new MutationObserver(() => { renderControls(); render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  new MutationObserver(() => { renderControls(); render(); if (sheet.open) showSheet(openId); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
   const sp = document.getElementById('statParts'), sb = document.getElementById('statBrands');
   if (sp) sp.textContent = parts.length;
@@ -94,5 +109,8 @@
     vids.forEach(v => io.observe(v));
   }
 
+  search.value = query; setFilter(params.has('filtres') || !!brand);
   renderControls(); render();
+  if (query || cat !== 'all' || params.has('filtres') || params.has('marque')) document.getElementById('catalogue').scrollIntoView();
+  if (params.get('piece')) showSheet(params.get('piece'));
 })();

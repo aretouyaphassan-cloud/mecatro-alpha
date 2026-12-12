@@ -86,3 +86,8 @@ a.service-card:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
   .header .nav a[hidden]{display:none}
   .header .menu-toggle{display:none!important}
 }
+
+/* ---- rendez-vous : case d'accord à côté de son texte ---- */
+#rdvForm label.consent{display:flex;align-items:flex-start;gap:10px;margin:14px 0 18px}
+#rdvForm label.consent input{flex:0 0 auto;width:20px;height:20px;margin:0;accent-color:var(--red)}
+#rdvForm label.consent span{font-size:13px;font-weight:500;line-height:1.5;letter-spacing:0;text-transform:none}

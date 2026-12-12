@@ -153,3 +153,15 @@ fieldset.v3-score{border:0;padding:0;margin:8px 0 0}
 .adm-state.upcoming{border-color:#e0a030;color:#e0a030}
 .adm-state.ok,.adm-state.completed{border-color:#4caf7a;color:#4caf7a}
 .adm-table td select+.v3-btn{margin-top:6px}
+/* Demandes clients (back-office) */
+.req-stats{margin-top:26px}
+.req-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.req-head strong{font:700 20px var(--display);letter-spacing:.5px}
+.req-head small,.req-history{color:#a7a9ae;font-size:11px}
+.req-history{display:block;margin-top:12px;line-height:1.7}
+.req-facts{display:grid;grid-template-columns:130px 1fr;gap:6px 14px;margin:14px 0 18px;font-size:13px;line-height:1.6}
+.req-facts dt{color:#a7a9ae}
+.req-facts dd{margin:0;color:#eee;white-space:pre-wrap;overflow-wrap:anywhere}
+.req-form .adm-actions a{text-decoration:none}
+@media(max-width:760px){.req-facts{grid-template-columns:96px 1fr}}
+.adm input,.adm select,.adm textarea{color-scheme:dark}

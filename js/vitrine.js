@@ -1,11 +1,9 @@
-/* Bannière d'accueil MECATRO ALPHA (module)
-   1. Intro (une fois par visite) : la bâche s'envole et découvre le logo et le slogan ; le logo glisse ensuite
-      en grand dans le fond, discret, et y reste (il ne disparaît jamais).
-   2. Véhicules prioritaires (Mercedes-AMG GLE 63, BMW X5, Prado 70e anniversaire, Tundra) : vraies photos détourées,
-      au moins 3 angles chacun, qui défilent seuls (10 s par véhicule) ou au choix du visiteur ;
-      caractéristiques présentées d'un seul côté ; textes animés.
-   3. Mercedes : la vidéo de montage, en pleine largeur.
-   4. La bannière tourne en boucle, sans bordure, et se rétrécit quand on fait défiler la page.
+/* Bannière d'accueil MECATRO ALPHA (module). Ordre de lecture, en boucle :
+   1. la vidéo de la bannière (la bâche s'envole et découvre le logo), en entier ;
+   2. la vidéo de montage, en entier ;
+   3. cinq marques, une seule fois chacune (vraies photos détourées, 3 angles, logo 3D fin) ; puis la boucle reprend en 1.
+   Un clic sur « Accueil » (menu, barre du bas, logo) relance la vidéo de la bannière à zéro.
+   Hors écran ou onglet masqué : la vidéo se met en pause et reprend où elle en était, elle n'est jamais coupée.
    Caractéristiques indicatives (selon génération, version et marché) : à faire valider par le garage. */
 const hero = document.getElementById('home');
 if (hero) init();
@@ -20,6 +18,8 @@ function init() {
   const W = f => 'https://commons.wikimedia.org/wiki/File:' + f;
 
   const MODELS = [
+    { brand: '', model: S('Le montage', 'The assembly'), word: '', tab: S('Montage', 'Assembly'), film: true,
+      kind: S('De la structure au véhicule fini', 'From bare structure to finished vehicle') },
     { brand: 'mercedes', model: 'GLE 63 S AMG', word: 'AMG', tab: 'GLE 63 AMG',
       kind: S('SUV hautes performances · génération W167 (2019–)', 'High-performance SUV · W167 generation (2019–)'),
       angles: [
@@ -50,22 +50,26 @@ function init() {
         [S('Boîte', 'Gearbox'), S('Automatique 6 rapports', '6-speed automatic')],
         [S('Transmission', 'Drivetrain'), S('4x4 permanent', 'Full-time 4WD')],
         [S('Chez nous', 'In our workshop'), S('Injection diesel, train roulant', 'Diesel injection, running gear')]] },
-    { brand: 'toyota', model: 'Tundra', word: 'Tundra', tab: 'Tundra',
-      kind: S('Pick-up full-size · 3e génération (2022–)', 'Full-size pickup · 3rd generation (2022–)'),
+    { brand: 'hyundai', model: 'Tucson', word: 'Tucson', tab: 'Tucson',
+      kind: S('SUV compact · génération LM / ix35 (2009–2015)', 'Compact SUV · LM / ix35 generation (2009–2015)'),
       angles: [
-        { src: 'assets/voitures/tundra-a.webp', face: 'r', label: A.front34, by: 'Kevauto', page: W('2022_Toyota_Tundra_CrewMax_SR5,_front_6.7.22.jpg') },
-        { src: 'assets/voitures/tundra-b.webp', face: 'l', label: S('Profil avant', 'Front side'), by: 'Kevauto', page: W('2022_Toyota_Tundra_CrewMax_Limited,_front_6.30.22.jpg') },
-        { src: 'assets/voitures/tundra-c.webp', face: 'l', label: A.rear34, by: 'Kevauto', page: W('2022_Toyota_Tundra_CrewMax_SR5,_rear_6.7.22.jpg') }],
-      specs: [[S('Moteur', 'Engine'), S('V6 3.4 biturbo i-FORCE · hybride i-FORCE MAX', '3.4 V6 twin-turbo i-FORCE · i-FORCE MAX hybrid')],
-        [S('Boîte', 'Gearbox'), S('Automatique 10 rapports', '10-speed automatic')],
-        [S('Transmission', 'Drivetrain'), S('Propulsion ou 4x4', 'RWD or 4WD')],
-        [S('Chez nous', 'In our workshop'), S('Diagnostic, électricité, entretien', 'Diagnostics, electrics, servicing')]] },
-    { brand: 'mercedes', model: 'GLC', word: 'GLC', tab: S('Montage', 'Assembly'), film: 'assets/videos/montage-mercedes-glc.mp4',
-      kind: S('Vidéo de montage · génération X253 (2015–2022)', 'Assembly video · X253 generation (2015–2022)'),
-      specs: [[S('Moteurs courants', 'Common engines'), S('Essence 2.0 turbo · Diesel 2.0 / 2.1', 'Petrol 2.0 turbo · Diesel 2.0 / 2.1')],
-        [S('Boîte', 'Gearbox'), S('Automatique 9G-TRONIC', '9G-TRONIC automatic')],
-        [S('Transmission', 'Drivetrain'), S('Intégrale 4MATIC', '4MATIC all-wheel drive')],
-        [S('Chez nous', 'In our workshop'), S('Diagnostic, boîte auto, clés', 'Diagnostics, gearbox, keys')]] }
+        { src: 'assets/voitures/tucson.webp', face: 'r', label: A.front34, by: 'Dinkun Chen', page: W('HYUNDAI_TUCSON,_iX35_(LM)_China_(12).jpg') },
+        { src: 'assets/voitures/tucson-b.webp', face: 'r', label: A.front, by: 'Dinkun Chen', page: W('HYUNDAI_TUCSON,_iX35_(LM)_China_(5).jpg') },
+        { src: 'assets/voitures/tucson-c.webp', face: 'l', label: A.rear34, by: 'Dinkun Chen', page: W('HYUNDAI_TUCSON,_iX35_(LM)_China_(44).jpg') }],
+      specs: [[S('Moteur', 'Engine'), S('Essence 2.0 / 2.4 · Diesel 2.0 CRDi', 'Petrol 2.0 / 2.4 · Diesel 2.0 CRDi')],
+        [S('Boîte', 'Gearbox'), S('Automatique ou manuelle', 'Automatic or manual')],
+        [S('Transmission', 'Drivetrain'), S('Traction ou intégrale', 'FWD or AWD')],
+        [S('Chez nous', 'In our workshop'), S('Électronique, capteurs, entretien', 'Electronics, sensors, servicing')]] },
+    { brand: 'mitsubishi', model: 'Pajero', word: 'Pajero', tab: 'Pajero',
+      kind: S('SUV 4x4 · génération V80 (2006–2021)', '4x4 SUV · V80 generation (2006–2021)'),
+      angles: [
+        { src: 'assets/voitures/pajero.webp', face: 'r', label: A.front34, by: 'Dinkun Chen', page: W('MITSUBISHI_PAJERO_(V80-,_NS,_NT,_NW,_NX)_China_(12).jpg') },
+        { src: 'assets/voitures/pajero-b.webp', face: 'r', label: A.front, by: 'Dinkun Chen', page: W('MITSUBISHI_PAJERO_(V80-,_NS,_NT,_NW,_NX)_China_(7).jpg') },
+        { src: 'assets/voitures/pajero-c.webp', face: 'l', label: A.rear34, by: 'Dinkun Chen', page: W('MITSUBISHI_PAJERO_(V80-,_NS,_NT,_NW,_NX)_China_(27).jpg') }],
+      specs: [[S('Moteur', 'Engine'), S('Diesel 3.2 DI-D · Essence V6', 'Diesel 3.2 DI-D · Petrol V6')],
+        [S('Boîte', 'Gearbox'), S('Automatique ou manuelle', 'Automatic or manual')],
+        [S('Transmission', 'Drivetrain'), S('4x4 Super Select', 'Super Select 4WD')],
+        [S('Chez nous', 'In our workshop'), S('Mécanique lourde, électricité', 'Heavy mechanics, electrics')]] }
   ];
   const T = {
     diag: S('Diagnostic pour ma ', 'Diagnose my '), parts: S('Pièces ', 'Parts · '),
@@ -78,6 +82,7 @@ function init() {
     '<svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M6 8.5v7M18 8.5v7M8.5 12h7M12 6v12"/></svg>',
     '<svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5l3 3 5.8-5.8a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>'
   ];
+  const FILM_ICON = '<svg class="tab-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg>';
   const SLIDE_MS = 10000;                    // durée de présentation d'un véhicule
   const brandName = id => (window.MA_BRANDS && MA_BRANDS[id] ? MA_BRANDS[id].name : ({ bmw: 'BMW' }[id] || id));
   const svg = (id, cls) => (window.MA_brandSvg ? MA_brandSvg(id, cls) : '');
@@ -96,24 +101,24 @@ function init() {
     word.style.fontSize = Math.min(100 * k, wordBox.clientHeight * 0.62) + 'px';
   }
   function showWord(m) {
-    word.textContent = m.word || m.model; fitWord();
+    word.textContent = m.word || ''; if (m.word) fitWord();
     wordBox.classList.remove('in'); void wordBox.offsetWidth; wordBox.classList.add('in');
   }
   addEventListener('resize', () => { if (word.textContent) fitWord(); });
 
   // Titre animé : chaque lettre monte à son tour.
   // Lettres animées une à une, regroupées par mot pour que le titre ne se coupe jamais au milieu d'un mot.
-  const splitTitle = (h, t) => { h.setAttribute('aria-label', t); let k = 0; h.innerHTML = t.split(' ').map(w => '<span class="wd" aria-hidden="true">' + [...w].map(c => '<span class="ch" style="--k:' + (k++) + '">' + c + '</span>').join('') + '</span>').join(' '); };
+  const splitTitle = (h, t) => { t = txt(t); h.setAttribute('aria-label', t); let k = 0; h.innerHTML = t.split(' ').map(w => '<span class="wd" aria-hidden="true">' + [...w].map(c => '<span class="ch" style="--k:' + (k++) + '">' + c + '</span>').join('') + '</span>').join(' '); };
   const slides = MODELS.map((m, i) => {
     const s = el('article', 'slide' + (m.film ? ' is-film' : ' is-3d'));
     s.setAttribute('role', 'group'); s.setAttribute('aria-roledescription', 'diapositive');
     s.innerHTML =
-      '<div class="slide-brand">' + svg(m.brand, 'slide-logo') + '<span>' + brandName(m.brand).toUpperCase() + '</span></div>' +
-      '<h2 class="slide-model"></h2><p class="slide-kind"></p>' + (m.film ? '<dl class="slide-specs"></dl>' : '') +
-      '<div class="slide-actions"><a class="btn btn-red" href="#diagnostic"></a><a class="btn btn-ghost" href="pieces.html?marque=' + m.brand + '"></a></div>';
+      (m.film ? '' : '<div class="slide-brand">' + (window.MA_brand3d ? MA_brand3d(m.brand) : svg(m.brand, 'slide-logo')) + '<span>' + brandName(m.brand) + '</span></div>') +
+      '<h2 class="slide-model"></h2><p class="slide-kind"></p>' +
+      (m.film ? '' : '<div class="slide-actions"><a class="btn btn-red" href="diagnostic.html"></a><a class="btn btn-ghost" href="pieces.html?marque=' + m.brand + '"></a></div>');
     splitTitle(s.querySelector('.slide-model'), m.model);
     slidesBox.append(s);
-    const tab = el('button', 'show-tab', svg(m.brand, 'tab-logo') + '<span></span><i><b></b></i>');
+    const tab = el('button', 'show-tab', (m.film ? FILM_ICON : svg(m.brand, 'tab-logo')) + '<span></span><i><b></b></i>');
     tab.type = 'button'; tab.addEventListener('click', () => go(i));
     tabsBox.append(tab);
     return s;
@@ -146,13 +151,12 @@ function init() {
     const L = lang();
     slides.forEach((s, i) => {
       const m = MODELS[i];
-      s.setAttribute('aria-label', (i + 1) + ' / ' + MODELS.length + ' — ' + brandName(m.brand) + ' ' + m.model);
+      s.setAttribute('aria-label', (i + 1) + ' / ' + MODELS.length + ' — ' + (m.film ? txt(m.model) : brandName(m.brand) + ' ' + m.model));
       s.querySelector('.slide-kind').textContent = m.kind[L];
-      const dl = s.querySelector('.slide-specs');
-      if (dl) dl.replaceChildren(...m.specs.map(([k, v], n) => { const r = el('div', 'spec', '<span class="sr-ic">' + ICONS[n] + '</span><div><dt></dt><dd></dd></div>'); r.querySelector('dt').textContent = k[L]; r.querySelector('dd').textContent = v[L]; return r; }));
+      tabs[i].querySelector('span').textContent = txt(m.tab); tabs[i].setAttribute('aria-label', txt(m.tab));
+      if (m.film) { splitTitle(s.querySelector('.slide-model'), m.model); return; }
       const [a1, a2] = s.querySelectorAll('.slide-actions a');
       a1.textContent = T.diag[L] + m.model + ' ↗'; a2.textContent = T.parts[L] + brandName(m.brand);
-      tabs[i].querySelector('span').textContent = txt(m.tab);
     });
     if (current >= 0 && !MODELS[current].film) { fillCards(MODELS[current]); [...angleBar.children].forEach((b, k) => { b.querySelector('span').textContent = MODELS[current].angles[k].label[L]; }); setCredit(); }
     $('#showcaseNote').textContent = T.note[L];
@@ -218,7 +222,8 @@ function init() {
   }
 
   // ------------------------------------------------------------------ défilement des véhicules (en boucle)
-  let current = -1, timer = null, paused = reduce, visible = true, started = false;
+  let current = -1, timer = null, paused = reduce, visible = true, started = false, phase = 'show';
+  const intro = $('#intro'), stage = $('#introStage'), introVideo = $('#introVideo'), reveal = $('#introReveal');
   function setProgress(i, ms) {
     tabs.forEach((t, k) => {
       const bar = t.querySelector('b'); bar.style.transition = 'none'; bar.style.width = k < i ? '100%' : '0%';
@@ -226,8 +231,10 @@ function init() {
     });
     if (ms && !paused) { const bar = tabs[i].querySelector('b'); bar.getBoundingClientRect(); bar.style.transition = 'width ' + ms + 'ms linear'; bar.style.width = '100%'; }
   }
-  const schedule = ms => { clearTimeout(timer); timer = setTimeout(() => go(current + 1), ms); setProgress(current, ms); };
-  function go(i) {
+  const schedule = ms => { clearTimeout(timer); timer = setTimeout(next, ms); setProgress(current, ms); };
+  const next = () => (current + 1 >= MODELS.length && !reduce ? playIntro() : go(current + 1)); // fin de boucle : retour à la vidéo de la bannière
+  function go(i, resume) {
+    if (phase === 'intro') endIntro();
     clearTimeout(timer); clearTimeout(angleTimer);
     const changed = current !== (i + MODELS.length) % MODELS.length;
     if (current >= 0) slides[current].classList.remove('active');
@@ -238,7 +245,7 @@ function init() {
     showWord(m);
     if (m.film) {
       if (studio) studio.stop();
-      film.currentTime = 0;
+      if (!resume) film.currentTime = 0;
       const ms = Math.round((film.duration || 10) * 1000);
       setProgress(current, ms);
       if (!paused && visible) film.play().catch(() => schedule(ms));
@@ -253,22 +260,33 @@ function init() {
     if (!paused && visible) schedule(SLIDE_MS); else setProgress(current, 0);
     const nx = MODELS[(current + 1) % MODELS.length]; if (nx.angles && studio) studio.preload(nx.angles[0]);
   }
-  film.addEventListener('ended', () => { if (MODELS[current].film && !paused) go(current + 1); });
+  film.addEventListener('ended', () => { if (current >= 0 && MODELS[current].film && !paused && phase === 'show') next(); });
+  film.addEventListener('error', () => { if (current >= 0 && MODELS[current].film && phase === 'show') schedule(4000); });
   film.addEventListener('playing', () => { clearTimeout(timer); setProgress(current, Math.round((film.duration - film.currentTime) * 1000)); });
+  // Pause (bouton, bannière hors écran, onglet masqué) puis reprise au même endroit : une vidéo n'est jamais coupée ni relancée.
+  function halt() {
+    clearTimeout(timer); clearTimeout(angleTimer);
+    if (phase === 'intro') { introVideo.pause(); return; }
+    film.pause(); if (studio) studio.stop(); if (current >= 0) setProgress(current, 0);
+  }
+  function resumeAll() {
+    if (phase === 'intro') { introVideo.play().catch(() => {}); return; }
+    go(Math.max(0, current), true);
+  }
   function setPaused(p) {
     paused = p;
     hero.classList.toggle('is-paused', p);
     pauseBtn.innerHTML = p ? '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
     translate();
     if (!started) return;
-    if (p) { clearTimeout(timer); clearTimeout(angleTimer); film.pause(); if (studio) studio.stop(); setProgress(current, 0); } else go(current);
+    p ? halt() : resumeAll();
   }
   pauseBtn.addEventListener('click', () => setPaused(!paused));
   const setVisible = v => {
     if (v === visible) return;
     visible = v;
     if (!started || paused) return;
-    if (!v) { clearTimeout(timer); clearTimeout(angleTimer); film.pause(); if (studio) studio.stop(); } else go(current);
+    v ? resumeAll() : halt();
   };
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(es => setVisible(es[0].isIntersecting), { threshold: 0.15 }).observe(frameEl);
@@ -277,22 +295,12 @@ function init() {
   document.addEventListener('visibilitychange', () => setVisible(!document.hidden));
   new MutationObserver(translate).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
-  // ------------------------------------------------------------------ rétrécissement au défilement (sans bordure)
-  let ticking = false;
-  const shrink = () => {
-    ticking = false;
-    const p = Math.min(1, Math.max(0, scrollY / (innerHeight * 0.42)));
-    frameEl.style.setProperty('--p', p.toFixed(4));
-  };
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(shrink); } }, { passive: true });
-  shrink();
   translate();
   setPaused(paused);
   // Les cartes « Véhicules à l'honneur » affichent leur véhicule dans la bannière.
-  document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); if (started) go(+a.dataset.go); else first = +a.dataset.go; }));
+  document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); go(+a.dataset.go); }));
 
   // ------------------------------------------------------------------ intro : la bâche s'envole et découvre le logo
-  const intro = $('#intro'), stage = $('#introStage'), introVideo = $('#introVideo'), reveal = $('#introReveal');
   const backLogo = $('.showroom-backdrop img');
   const EDGE = [[2.0, 144], [2.1, 154], [2.2, 162], [2.3, 174], [2.4, 196], [2.5, 210], [2.6, 234], [2.7, 260], [2.8, 288], [2.9, 310], [3.0, 344], [3.1, 364],
     [3.2, 394], [3.3, 429], [3.4, 462], [3.5, 497], [3.6, 528], [3.7, 562], [3.8, 586], [3.9, 610], [4.0, 628], [4.1, 656], [4.2, 686], [4.3, 717], [4.4, 760]];
@@ -301,11 +309,7 @@ function init() {
     const sw = w / h > 1 ? Math.max(w, h * r) : Math.min(w * 1.4, h * r);
     stage.style.width = sw + 'px'; stage.style.height = sw / r + 'px';
   }
-  const qs = new URLSearchParams(location.search); let first = Math.max(0, Math.min(MODELS.length - 1, (+qs.get('modele') || 1) - 1));
-  const seen = (() => { try { return sessionStorage.getItem('ma_intro_vue'); } catch { return null; } })();
-  if (reduce || (seen && !qs.has('intro')) || qs.has('sans-intro') || !introVideo) {
-    if (intro) intro.remove(); hero.dataset.state = 'show'; started = true; go(first); return;
-  }
+  const qs = new URLSearchParams(location.search), asked = +qs.get('modele') || 0;
   const T0 = EDGE[0][0], SPAN = EDGE[EDGE.length - 1][0] - T0, LEAD = 22;
   const wipe = reveal.animate(EDGE.map(([t, x]) => ({ offset: (t - T0) / SPAN, clipPath: 'inset(0 ' + Math.max(0, 100 - (x + LEAD) / 736 * 100).toFixed(2) + '% 0 0)' })),
     { duration: SPAN * 1000, fill: 'both', easing: 'linear' });
@@ -330,21 +334,34 @@ function init() {
       { transform: 'none', opacity: getComputedStyle(backLogo).opacity, filter: getComputedStyle(backLogo).filter }
     ], { duration: 1700, easing: 'cubic-bezier(.65,0,.2,1)' });
   }
-  function start() {
-    if (started) return;
-    started = true;
-    flyLogo();
-    hero.dataset.state = 'show';
-    try { sessionStorage.setItem('ma_intro_vue', '1'); } catch {}
-    setTimeout(() => { if (intro) intro.remove(); hero.classList.remove('logo-fly'); }, 1800);
-    setTimeout(() => go(first), 700);
+  function playIntro() { // toujours depuis la première image
+    clearTimeout(timer); clearTimeout(angleTimer); clearTimeout(outro); film.pause(); if (studio) studio.stop();
+    phase = 'intro'; started = true; hero.classList.remove('logo-fly');
+    tabs.forEach(t => { t.classList.remove('on'); const b = t.querySelector('b'); b.style.transition = 'none'; b.style.width = '0%'; });
+    intro.classList.remove('slogan-on'); wipe.pause(); wipe.currentTime = 0;
+    hero.dataset.state = 'intro'; fit();
+    introVideo.currentTime = 0;
+    if (!paused && visible) introVideo.play().catch(() => { if (phase === 'intro' && !document.hidden && visible) go(0); });
   }
-  hero.dataset.state = 'intro';
-  fit(); addEventListener('resize', fit);
-  $('#introSkip').addEventListener('click', start);
-  introVideo.addEventListener('ended', () => setTimeout(start, 700));
-  introVideo.addEventListener('error', start);
-  introVideo.play().catch(start);
-  setTimeout(start, 12000); // filet de sécurité : la bannière ne reste jamais bloquée
+  function endIntro() { // le logo rejoint le fond, la suite apparaît
+    clearTimeout(outro); phase = 'show'; introVideo.pause();
+    flyLogo(); hero.dataset.state = 'show';
+    setTimeout(() => { if (phase === 'show') hero.classList.remove('logo-fly'); }, 1800);
+  }
+  let outro = 0;
+  addEventListener('resize', fit);
+  $('#introSkip').addEventListener('click', () => go(0));
+  introVideo.addEventListener('ended', () => { outro = setTimeout(() => { if (phase === 'intro') go(0); }, 700); });
+  introVideo.addEventListener('error', () => { if (phase === 'intro') go(0); });
+  // « Accueil » depuis la page d'accueil : retour en haut et vidéo de la bannière à zéro.
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const u = new URL(a.href, location.href);
+    if (u.origin !== location.origin || u.hash || u.search || u.pathname.replace(/index\.html$/, '') !== location.pathname.replace(/index\.html$/, '')) return;
+    e.preventDefault(); scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    if (!reduce) { if (paused) setPaused(false); visible = true; playIntro(); }
+  });
+  if (reduce || qs.has('sans-intro') || asked) { hero.dataset.state = 'show'; started = true; go(asked ? Math.min(MODELS.length - 1, asked - 1) : 0); }
+  else playIntro();
   if (studio) MODELS.forEach(m => m.angles && studio.preload(m.angles[0])); // prépare les photos pendant l'intro
 }
