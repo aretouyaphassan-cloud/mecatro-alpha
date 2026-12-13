@@ -1,5 +1,6 @@
 # Netlify / Cloudflare Pages — en-têtes de sécurité.
-# Remplacer VOTRE-PROJET par l'identifiant du projet Supabase avant mise en ligne.
+# /admin/* : remplacer VOTRE-PROJET par l'identifiant du projet Supabase (l'administration n'est jamais publiée).
+# /avis* : styles intégrés à la page lors de la publication, d'où 'unsafe-inline' pour les styles uniquement.
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
@@ -11,7 +12,7 @@
 /avis*
   Referrer-Policy: no-referrer
   Cache-Control: no-store
-  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://VOTRE-PROJET.supabase.co; form-action 'none'; base-uri 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://*.supabase.co; form-action 'none'; base-uri 'none'; frame-ancestors 'none'
 /q/*
   Referrer-Policy: no-referrer
   Cache-Control: no-store

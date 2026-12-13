@@ -1,9 +1,3 @@
-# Netlify / Cloudflare Pages — réécritures (200 = l'adresse affichée ne change pas)
+# Cloudflare Pages / Netlify — copie publique (sans administration).
+# Les pages /pieces, /localisation, /avis sont servies directement par l'hébergeur (adresses sans .html).
 /q/:code    /q.html?c=:code  301
-/avis       /avis.html       200
-/admin/qr   /admin/qr.html   200
-/admin/factures   /admin/factures.html   200
-/admin/carnet   /admin/carnet.html   200
-/pieces   /pieces.html   200
-
-/localisation   /localisation.html   200
