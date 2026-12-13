@@ -10,7 +10,8 @@
       if (mq.matches && v.dataset.desktopPoster) v.poster = v.dataset.desktopPoster;
       if (v.getAttribute('src') !== src) { v.src = src; v.load(); }
     };
-    pick(); mq.addEventListener('change', () => { pick(); if (!calm.matches && v.dataset.on) v.play().catch(() => {}); });
+    pick(); const turn = () => { pick(); if (!calm.matches && v.dataset.on) v.play().catch(() => {}); };
+    if (mq.addEventListener) mq.addEventListener('change', turn); else mq.addListener(turn);   // iOS 13 et avant
     if (calm.matches) return;                         // mouvement réduit : l'affiche reste fixe
     new IntersectionObserver(e => e.forEach(x => {
       v.dataset.on = x.isIntersecting ? '1' : '';
