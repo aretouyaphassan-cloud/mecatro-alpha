@@ -1152,6 +1152,13 @@ main .diagnostic h1 em,main .diagnostic h2 em,main h1 em,main h2 em{color:var(--
   .slide-actions .btn{padding:11px 10px!important;font-size:13.5px!important}
 }
 
+/* Écrans tactiles (iPhone, Android) : pas de flou d'arrière-plan, très coûteux en mémoire graphique par-dessus une vidéo.
+   Les fonds restent légèrement transparents. */
+@media (hover:none){
+  *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .unveil-skip,.showcase-pause,.sr-angles{background:rgba(20,22,26,.62)!important}
+}
+
 </style>
   
 </head>

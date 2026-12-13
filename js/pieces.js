@@ -83,11 +83,11 @@
       '<h3>' + T.avail[l] + '</h3>' + (order.length ? '<div class="pd-brands">' + order.map(b => '<span class="pd-m" title="' + esc(bname(b)) + '">' + ((window.MA_brand3d && MA_brand3d(b)) || esc(bname(b))) + '</span>').join('') + '</div>' : '<p>' + T.everyMake[l] + '</p>') +
       '<div class="pd-foot"><div><small>' + T.price[l] + '</small>' + T.onWa[l] + '</div><a class="btn btn-red" target="_blank" rel="noopener" href="' + href + '">' + T.more[l] + '</a></div>' +
       (m ? '<small class="pd-cr">' + T.illus[l] + ' <a href="credits.html">' + esc(m.by) + ', ' + esc(m.lic) + '</a></small>' : '') + '</div>';
-    if (!sheet.open) sheet.showModal();
+    if (!sheet.open) { if (sheet.showModal) sheet.showModal(); else sheet.setAttribute('open', ''); }   // iOS < 15.4 : pas de showModal
     sheet.scrollTop = 0;
   }
   grid.addEventListener('click', e => { const c = e.target.closest('.pcard'); if (c) showSheet(c.dataset.id); });
-  sheet.addEventListener('click', e => { if (e.target === sheet || e.target.closest('.pd-x')) sheet.close(); });
+  sheet.addEventListener('click', e => { if (e.target === sheet || e.target.closest('.pd-x')) { if (sheet.close) sheet.close(); else sheet.removeAttribute('open'); } });
   const filterBtn = document.getElementById('partFilter'), tools = filterBtn.closest('.parts-tools');
   const setFilter = o => { tools.classList.toggle('open', o); filterBtn.setAttribute('aria-expanded', o); };
   filterBtn.addEventListener('click', () => setFilter(!tools.classList.contains('open')));

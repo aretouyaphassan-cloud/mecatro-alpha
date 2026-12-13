@@ -1390,6 +1390,13 @@ main .diagnostic h1 em,main .diagnostic h2 em,main h1 em,main h2 em{color:var(--
   .slide-actions .btn{padding:11px 10px!important;font-size:13.5px!important}
 }
 
+/* Écrans tactiles (iPhone, Android) : pas de flou d'arrière-plan, très coûteux en mémoire graphique par-dessus une vidéo.
+   Les fonds restent légèrement transparents. */
+@media (hover:none){
+  *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .unveil-skip,.showcase-pause,.sr-angles{background:rgba(20,22,26,.62)!important}
+}
+
 </style>
   
 </head>
@@ -1404,7 +1411,7 @@ main .diagnostic h1 em,main .diagnostic h2 em,main h1 em,main h2 em{color:var(--
     <section class="showroom" id="home" data-state="show" data-mode="film" aria-label="MECATRO ALPHA">
       <div class="sr-frame" id="srFrame">
         <div class="showroom-backdrop" aria-hidden="true"><img src="assets/logo-mecatro-alpha.webp" alt=""><p data-fr="Un service de qualité à votre portée." data-en="Quality service within your reach.">Un service de qualité à votre portée.</p></div>
-        <div class="sr-film" id="srFilm"><video muted playsinline preload="auto" poster="assets/videos/montage-mercedes-glc.jpg" src="assets/videos/montage-mercedes-glc.mp4"></video></div>
+        <div class="sr-film" id="srFilm"><video muted playsinline preload="metadata" poster="assets/videos/montage-mercedes-glc.jpg" src="assets/videos/montage-mercedes-glc.mp4"></video></div>
         <div class="sr-visual" aria-hidden="true"><div class="sr-word" id="srWord"><span></span></div>
           <div class="sr-stage" id="srStage"><svg class="sr-lines" id="srLines"></svg><div class="sr-cards" id="srCards"></div><p class="sr-clay" id="srClay"></p></div>
         </div>

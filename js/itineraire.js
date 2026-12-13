@@ -10,12 +10,15 @@
       if (mq.matches && v.dataset.desktopPoster) v.poster = v.dataset.desktopPoster;
       if (v.getAttribute('src') !== src) { v.src = src; v.load(); }
     };
-    pick(); const turn = () => { pick(); if (!calm.matches && v.dataset.on) v.play().catch(() => {}); };
+    // La vidéo n'est téléchargée qu'à l'approche de l'écran (iPhone : mémoire et données mobiles).
+    let armed = false; const arm = () => { if (!armed) { armed = true; pick(); } };
+    if ('IntersectionObserver' in window) { const near = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { arm(); near.disconnect(); } }, { rootMargin: '300px' }); near.observe(v); } else arm();
+    const turn = () => { if (!armed) return; pick(); if (!calm.matches && v.dataset.on) v.play().catch(() => {}); };
     if (mq.addEventListener) mq.addEventListener('change', turn); else mq.addListener(turn);   // iOS 13 et avant
     if (calm.matches) return;                         // mouvement réduit : l'affiche reste fixe
     new IntersectionObserver(e => e.forEach(x => {
       v.dataset.on = x.isIntersecting ? '1' : '';
-      if (x.isIntersecting) v.play().catch(() => {}); else v.pause();
+      if (x.isIntersecting) { arm(); v.play().catch(() => {}); } else v.pause();
     }), { threshold: 0.25 }).observe(v);
   });
   // Bouton de son : les navigateurs imposent un départ muet ; au clic, la vidéo reprend du début avec la voix, jusqu'à la fin.
