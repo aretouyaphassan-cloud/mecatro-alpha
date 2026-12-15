@@ -1,0 +1,6 @@
+{
+  // Cloudflare Workers, site statique seul (aucun code serveur). Sans effet sur GitHub Pages ni sur Cloudflare Pages.
+  "name": "mecatro-alpha",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./", "html_handling": "auto-trailing-slash", "not_found_handling": "none" }
+}
