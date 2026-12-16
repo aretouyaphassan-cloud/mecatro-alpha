@@ -37,7 +37,7 @@
       if (r.comment) card.append(el('p', 'review-text', r.comment));
       if (r.reply) {
         const reply = el('div', 'review-reply');
-        reply.append(el('small', null, fr ? 'RÉPONSE DE MECATRO ALPHA' : 'REPLY FROM MECATRO ALPHA'), el('p', null, r.reply));
+        reply.append(el('small', null, fr ? 'RÉPONSE DU GARAGE MODERNE MECATRO ALPHA' : 'REPLY FROM GARAGE MODERNE MECATRO ALPHA'), el('p', null, r.reply));
         card.append(reply);
       }
       return card;

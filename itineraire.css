@@ -94,3 +94,7 @@ body.iti-lock{overflow:hidden}
 }
 /* les sections visées par la barre du bas ne passent pas sous l'en-tête */
 #home,#services,#cles,#diagnostic,#contact,#catalogue,#rdv{scroll-margin-top:88px}
+/* Repères à proximité (page Contact & Localisation) */
+.loc-reperes{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.loc-reperes li{position:relative;padding-left:15px;line-height:1.4}
+.loc-reperes li:before{content:"";position:absolute;left:0;top:.58em;width:6px;height:6px;border-radius:50%;background:var(--red,#E8331E)}

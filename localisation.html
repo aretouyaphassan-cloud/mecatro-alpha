@@ -2,8 +2,8 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8"><link rel="icon" href="data:,"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; frame-src https://maps.google.com https://www.google.com; connect-src 'self' https://*.supabase.co; base-uri 'self'; form-action 'self'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#ffffff"><meta name="description" content="Contact & Localisation de MECATRO ALPHA à Bastos, Yaoundé : adresse, Plus Code VGV8+XV2, horaires, téléphones WhatsApp, carte Google Maps et itinéraire.">
-  <title>Contact & Localisation — MECATRO ALPHA</title>
+  <meta name="theme-color" content="#ffffff"><meta name="description" content="Contact & Localisation du Garage Moderne Mecatro Alpha à Bastos, Yaoundé : adresse, Plus Code VGW8+2RJ, horaires, téléphones WhatsApp, carte Google Maps et itinéraire.">
+  <title>Contact & Localisation — Garage Moderne Mecatro Alpha</title>
   <link rel="preload" as="image" href="assets/videos/localisation-mobile.jpg" media="(max-width:820px)">
   <link rel="preload" as="image" href="assets/videos/localisation-ordi.jpg" media="(min-width:821px)">
   <style>
@@ -666,6 +666,11 @@ body.iti-lock{overflow:hidden}
 }
 /* les sections visées par la barre du bas ne passent pas sous l'en-tête */
 #home,#services,#cles,#diagnostic,#contact,#catalogue,#rdv{scroll-margin-top:88px}
+/* Repères à proximité (page Contact & Localisation) */
+.loc-reperes{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.loc-reperes li{position:relative;padding-left:15px;line-height:1.4}
+.loc-reperes li:before{content:"";position:absolute;left:0;top:.58em;width:6px;height:6px;border-radius:50%;background:var(--red,#E8331E)}
+
 /* Interface « application » (référence Rentcars) : chargée en dernier sur toutes les pages.
    1. Vitrine : angles au choix, caractéristiques d'un seul côté, textes animés.
    2. En-tête sans menu : un bouton ouvre le menu secondaire ; les 5 grands services sont dans la barre flottante du bas.
@@ -1257,13 +1262,36 @@ main .diagnostic h1 em,main .diagnostic h2 em,main h1 em,main h2 em{color:var(--
   .unveil-skip,.showcase-pause,.sr-angles{background:rgba(20,22,26,.62)!important}
 }
 
+/* Téléphones et tablettes : aucun effet continu en relief (il occupait 95 % du processeur d'un téléphone lent et saturait la mémoire graphique).
+   Les entrées en fondu restent. Même condition que « lite » dans js/vitrine.js et js/marques.js. */
+@media (hover:none),(max-width:850px){
+  .sr-stage{perspective:none}
+  .ph-rig,.ph-car,.b3d-in{transform-style:flat!important;will-change:auto!important}
+  .b3d{perspective:none;filter:none}
+  .b3d-in{animation:none!important;transform:none!important}
+  .b3d-in svg{transform:translate(calc((2 - var(--z))*.9px),calc((2 - var(--z))*.9px))}
+  .ph-body,.ph-shadow{animation:none!important}
+  .ph-shadow,.ph-img{filter:none!important}
+  .ph-car.on,.ph-car.on-soft{animation:liteIn .6s ease both!important}
+  .ph-car.off,.ph-car.off-soft{animation:liteOut .4s ease both!important}
+  .showroom-backdrop img,.sr-dot:after{animation:none!important}
+  .sr-word span{will-change:auto}
+  .sr-word.in span{animation:liteWord .7s ease .15s forwards!important}
+  .slide.active .slide-model .ch{animation:none}
+  .slide.active .slide-model{animation:liteFade .6s ease both}
+}
+@keyframes liteIn{from{opacity:0;transform:translateX(-44%)}to{opacity:1;transform:translateX(-50%)}}
+@keyframes liteOut{from{opacity:1;transform:translateX(-50%)}to{opacity:0;transform:translateX(-56%)}}
+@keyframes liteWord{from{opacity:0;transform:translateY(12%)}to{opacity:1;transform:none}}
+@keyframes liteFade{from{opacity:0}to{opacity:1}}
+
 </style>
   
 </head>
 <body data-page="localisation">
   <div class="topline"><span class="pulse"></span><span data-fr="Bastos · Yaoundé, Cameroun" data-en="Bastos · Yaoundé, Cameroon">Bastos · Yaoundé, Cameroun</span><span class="topline-right">MÉCANIQUE <i>·</i> ÉLECTRICITÉ <i>·</i> ÉLECTRONIQUE <i>·</i> PROGRAMMATION</span></div>
   <header class="header">
-    <a class="brand" href="index.html" aria-label="MECATRO ALPHA — retour à l'accueil"><img src="assets/logo-mecatro-alpha-sombre.webp" alt="Logo MECATRO ALPHA"></a>
+    <a class="brand" href="index.html" aria-label="Garage Moderne Mecatro Alpha — retour à l'accueil"><img src="assets/logo-mecatro-alpha-sombre.webp" alt="Logo du Garage Moderne Mecatro Alpha"></a>
     <nav class="nav" id="nav" aria-label="Menu principal"><a href="index.html" data-fr="Accueil" data-en="Home">Accueil</a><a href="services.html" data-fr="Services" data-en="Services">Services</a><a href="pieces.html" data-fr="Pièces détachées" data-en="Spare parts">Pièces détachées</a><a href="diagnostic.html" data-fr="Diagnostic" data-en="Diagnostics">Diagnostic</a><a href="rendez-vous.html" data-fr="Rendez-vous" data-en="Booking">Rendez-vous</a><a href="localisation.html" aria-current="page" data-fr="Contact &amp; Localisation" data-en="Contact &amp; Location">Contact &amp; Localisation</a></nav>
     <div class="header-actions"><button class="lang" id="langToggle" aria-label="Change language">EN</button><a class="btn btn-small btn-red" href="diagnostic.html" data-fr="Diagnostic rapide ↗" data-en="Quick diagnosis ↗">Diagnostic rapide ↗</a><button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-controls="nav" aria-expanded="false">☰</button></div>
   </header>
@@ -1271,8 +1299,8 @@ main .diagnostic h1 em,main .diagnostic h2 em,main h1 em,main h2 em{color:var(--
   <main class="loc">
     <!-- 1 · Bannière vidéo principale (motion design du trajet). Sans son ; l'affiche sert de secours. -->
     <section class="loc-banner" id="banniere" aria-labelledby="locTitle">
-      <div class="vson"><video class="iti-film-v loc-banner-v" muted loop playsinline autoplay preload="metadata" poster="assets/videos/localisation-mobile.jpg" data-mobile="assets/videos/localisation-mobile.mp4" data-desktop="assets/videos/localisation-ordi.mp4" data-desktop-poster="assets/videos/localisation-ordi.jpg" aria-label="Vidéo : le trajet du Carrefour Bastos jusqu'à MECATRO ALPHA (890 m)"></video><button class="vson-b" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg><span data-fr="Écouter" data-en="Play sound">Écouter</span></button></div>
-      <noscript><img class="loc-banner-v" src="assets/videos/localisation-ordi.jpg" alt="Plan du trajet du Carrefour Bastos jusqu'à MECATRO ALPHA"></noscript>
+      <div class="vson"><video class="iti-film-v loc-banner-v" muted loop playsinline autoplay preload="metadata" poster="assets/videos/localisation-mobile.jpg" data-mobile="assets/videos/localisation-mobile.mp4" data-desktop="assets/videos/localisation-ordi.mp4" data-desktop-poster="assets/videos/localisation-ordi.jpg" aria-label="Vidéo : le trajet du Carrefour Bastos jusqu'au Garage Moderne Mecatro Alpha (890 m)"></video><button class="vson-b" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg><span data-fr="Écouter" data-en="Play sound">Écouter</span></button></div>
+      <noscript><img class="loc-banner-v" src="assets/videos/localisation-ordi.jpg" alt="Plan du trajet du Carrefour Bastos jusqu'au Garage Moderne Mecatro Alpha"></noscript>
       <div class="loc-banner-bar">
         <h1 id="locTitle" data-fr="Contact &amp; Localisation" data-en="Contact &amp; Location">Contact &amp; Localisation</h1>
         <a class="loc-banner-cta" href="#coordonnees" data-fr="Adresse, horaires, carte ↓" data-en="Address, hours, map ↓">Adresse, horaires, carte ↓</a>
@@ -1284,12 +1312,13 @@ main .diagnostic h1 em,main .diagnostic h2 em,main h1 em,main h2 em{color:var(--
       <div class="wrap loc-card">
         <div class="loc-card-head">
           <p class="eyebrow" data-fr="Nous trouver" data-en="Find us">Nous trouver</p>
-          <h2 id="coordTitle">MECATRO ALPHA</h2>
+          <h2 id="coordTitle">Garage Moderne Mecatro Alpha</h2>
           <p class="loc-card-sub" data-fr="Mécanique · Électricité · Électronique · Programmation" data-en="Mechanics · Electrics · Electronics · Programming">Mécanique · Électricité · Électronique · Programmation</p>
         </div>
         <dl class="loc-facts">
-          <div class="loc-fact"><dt data-fr="Adresse" data-en="Address">Adresse</dt><dd data-fr="Bastos, juste à côté de l'ancienne Ambassade de Suisse (ancien Camtel), Yaoundé, Cameroun" data-en="Bastos, right next to the former Swiss Embassy (former Camtel), Yaoundé, Cameroon">Bastos, juste à côté de l'ancienne Ambassade de Suisse (ancien Camtel), Yaoundé, Cameroun</dd></div>
-          <div class="loc-fact"><dt>Plus Code</dt><dd><b class="loc-code">VGV8+XV2</b>, Yaoundé</dd></div>
+          <div class="loc-fact"><dt data-fr="Adresse" data-en="Address">Adresse</dt><dd data-fr="Bastos, Yaoundé, Cameroun — côté est de la rue, immédiatement au nord de l'ancienne Ambassade de Suisse" data-en="Bastos, Yaoundé, Cameroon — east side of the street, immediately north of the former Swiss Embassy">Bastos, Yaoundé, Cameroun — côté est de la rue, immédiatement au nord de l'ancienne Ambassade de Suisse</dd></div>
+          <div class="loc-fact"><dt data-fr="Repères à proximité" data-en="Nearby landmarks">Repères à proximité</dt><dd><ul class="loc-reperes"><li data-fr="Ancienne Ambassade de Suisse (juste au sud)" data-en="Former Swiss Embassy (just to the south)">Ancienne Ambassade de Suisse (juste au sud)</li><li>Centre Val d'or</li><li>Casino DinTai</li><li>Direction des Investissements</li><li data-fr="Yellow House (au nord)" data-en="Yellow House (to the north)">Yellow House (au nord)</li></ul></dd></div>
+          <div class="loc-fact"><dt>Plus Code</dt><dd><b class="loc-code">VGW8+2RJ</b>, Yaoundé</dd></div>
           <div class="loc-fact"><dt data-fr="Horaires" data-en="Opening hours">Horaires</dt><dd data-fr="Du lundi au samedi, de 08h00 à 19h00" data-en="Monday to Saturday, 8:00 am to 7:00 pm">Du lundi au samedi, de 08h00 à 19h00</dd></div>
           <div class="loc-fact loc-fact-phones"><dt data-fr="Appels &amp; WhatsApp" data-en="Calls &amp; WhatsApp">Appels &amp; WhatsApp</dt><dd>
             <span class="loc-phone"><b>+237 695 82 15 12</b><a class="chip" href="tel:+237695821512" data-fr="Appeler" data-en="Call">Appeler</a><a class="chip chip-wa" href="https://wa.me/237695821512" target="_blank" rel="noopener">WhatsApp</a></span>
@@ -1298,9 +1327,9 @@ main .diagnostic h1 em,main .diagnostic h2 em,main h1 em,main h2 em{color:var(--
           <div class="loc-fact"><dt>E-mail</dt><dd><a href="mailto:mecatroalpha@gmail.com">mecatroalpha@gmail.com</a></dd></div>
         </dl>
         <div class="loc-actions">
-          <a class="btn btn-red loc-cta" id="btnItineraire" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=MECATRO%20ALPHA%2C%20VGV8%2BXV2%2C%20Yaound%C3%A9&amp;destination_place_id=ChIJdc7MsVvPixARe2yYAAtb_Lc" data-fr="Itinéraire vers le garage ↗" data-en="Directions to the garage ↗">Itinéraire vers le garage ↗</a>
+          <a class="btn btn-red loc-cta" id="btnItineraire" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=3.895077%2C11.517027" data-fr="Itinéraire vers le garage ↗" data-en="Directions to the garage ↗">Itinéraire vers le garage ↗</a>
         </div>
-        <p class="loc-note" data-fr="Google Maps s'ouvre avec MECATRO ALPHA comme destination et vous propose de partir de votre position ou d'une adresse de votre choix." data-en="Google Maps opens with MECATRO ALPHA as the destination and lets you start from your location or any address.">Google Maps s'ouvre avec MECATRO ALPHA comme destination et vous propose de partir de votre position ou d'une adresse de votre choix.</p>
+        <p class="loc-note" data-fr="Google Maps s'ouvre avec le point exact du garage comme destination et vous propose de partir de votre position ou d'une adresse de votre choix." data-en="Google Maps opens with the garage's exact point as the destination and lets you start from your location or any address.">Google Maps s'ouvre avec le point exact du garage comme destination et vous propose de partir de votre position ou d'une adresse de votre choix.</p>
         <div class="loc-quick">
           <a class="loc-tile" href="rendez-vous.html"><b>01</b><strong data-fr="Prendre rendez-vous" data-en="Book an appointment">Prendre rendez-vous</strong><small data-fr="Choisissez un jour, nous confirmons sur WhatsApp" data-en="Pick a day, we confirm on WhatsApp">Choisissez un jour, nous confirmons sur WhatsApp</small></a>
           <a class="loc-tile" href="diagnostic.html"><b>02</b><strong data-fr="Faire un diagnostic" data-en="Request a diagnosis">Faire un diagnostic</strong><small data-fr="Décrivez la panne, ajoutez photos ou vidéo" data-en="Describe the fault, add photos or video">Décrivez la panne, ajoutez photos ou vidéo</small></a>
@@ -1317,16 +1346,16 @@ main .diagnostic h1 em,main .diagnostic h2 em,main h1 em,main h2 em{color:var(--
           <h2 id="itiTitle" data-fr="Venez nous voir à <em>Bastos.</em>" data-en="Visit us in <em>Bastos.</em>">Venez nous voir à <em>Bastos.</em></h2>
         </div>
         <div class="iti-grid">
-          <div class="iti-map"><iframe id="itiMap" title="Carte — MECATRO ALPHA, Bastos, Yaoundé" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><span class="iti-spin" aria-hidden="true"></span>
-            <div class="iti-wait" id="itiWait" aria-hidden="true"><span data-fr="Chargement de la carte…" data-en="Loading the map…">Chargement de la carte…</span></div><div class="iti-fallback" id="itiFallback" hidden><p data-fr="La carte met du temps à s'afficher sur votre connexion. Le bouton ci-dessous ouvre directement Google Maps." data-en="The map is slow to appear on your connection. The button below opens Google Maps directly.">La carte met du temps à s'afficher sur votre connexion. Le bouton ci-dessous ouvre directement Google Maps.</p><a class="btn btn-red" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=MECATRO%20ALPHA%2C%20VGV8%2BXV2%2C%20Yaound%C3%A9&amp;destination_place_id=ChIJdc7MsVvPixARe2yYAAtb_Lc" data-fr="Itinéraire vers le garage ↗" data-en="Directions to the garage ↗">Itinéraire vers le garage ↗</a></div></div>
+          <div class="iti-map"><iframe id="itiMap" title="Carte — Garage Moderne Mecatro Alpha, Bastos, Yaoundé" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><span class="iti-spin" aria-hidden="true"></span>
+            <div class="iti-wait" id="itiWait" aria-hidden="true"><span data-fr="Chargement de la carte…" data-en="Loading the map…">Chargement de la carte…</span></div><div class="iti-fallback" id="itiFallback" hidden><p data-fr="La carte met du temps à s'afficher sur votre connexion. Le bouton ci-dessous ouvre directement Google Maps." data-en="The map is slow to appear on your connection. The button below opens Google Maps directly.">La carte met du temps à s'afficher sur votre connexion. Le bouton ci-dessous ouvre directement Google Maps.</p><a class="btn btn-red" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=3.895077%2C11.517027" data-fr="Itinéraire vers le garage ↗" data-en="Directions to the garage ↗">Itinéraire vers le garage ↗</a></div></div>
           <aside class="iti-panel">
-            <div class="iti-brand"><strong>MECATRO ALPHA</strong><small>Plus Code : VGV8+XV2, Yaoundé</small></div>
+            <div class="iti-brand"><strong>Garage Moderne Mecatro Alpha</strong><small>Plus Code : VGW8+2RJ, Yaoundé</small></div>
             <figure class="iti-facade">
               <button type="button" class="iti-facade-btn" id="itiFacadeBtn" aria-haspopup="dialog" aria-label="Agrandir la photo de l'entrée / Enlarge the entrance photo">
-                <img src="assets/facade-atelier-800.webp" srcset="assets/facade-atelier-800.webp 800w, assets/facade-atelier.webp 1600w" sizes="(max-width:980px) 92vw, 400px" width="800" height="603" loading="lazy" decoding="async" alt="Façade et portail d'entrée de l'atelier MECATRO ALPHA à Bastos : mur gris, bardage rouge au-dessus du portail">
+                <img src="assets/facade-atelier-800.webp" srcset="assets/facade-atelier-800.webp 800w, assets/facade-atelier.webp 1600w" sizes="(max-width:980px) 92vw, 400px" width="800" height="603" loading="lazy" decoding="async" alt="Façade et portail d'entrée de l'atelier du Garage Moderne Mecatro Alpha à Bastos : mur gris, bardage rouge au-dessus du portail">
                 <span class="iti-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2M11 8v6M8 11h6"/></svg></span>
               </button>
-              <figcaption data-fr="<b>Entrée MECATRO ALPHA</b> — Juste à côté de l'ancienne Ambassade de Suisse (ancien Camtel)" data-en="<b>MECATRO ALPHA entrance</b> — Right next to the former Swiss Embassy (former Camtel)"><b>Entrée MECATRO ALPHA</b> — Juste à côté de l'ancienne Ambassade de Suisse (ancien Camtel)</figcaption>
+              <figcaption data-fr="<b>Entrée du Garage Moderne Mecatro Alpha</b> — Immédiatement au nord de l'ancienne Ambassade de Suisse" data-en="<b>Garage Moderne Mecatro Alpha entrance</b> — Immediately north of the former Swiss Embassy"><b>Entrée du Garage Moderne Mecatro Alpha</b> — Immédiatement au nord de l'ancienne Ambassade de Suisse</figcaption>
             </figure>
             <button class="iti-qrbtn" type="button" id="itiQrBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3M21 14v7h-7"/></svg><span data-fr="Scanner sur mon téléphone" data-en="Scan with my phone">Scanner sur mon téléphone</span></button>
           </aside>
@@ -1336,22 +1365,22 @@ main .diagnostic h1 em,main .diagnostic h2 em,main h1 em,main h2 em{color:var(--
         <div class="iti-card">
           <button class="iti-close" type="button" aria-label="Fermer">×</button>
           <h3 id="itiQrTitle" data-fr="Notre position sur votre téléphone" data-en="Our location on your phone">Notre position sur votre téléphone</h3>
-          <img class="iti-qrimg" src="assets/qr_localisation_mecatro_alpha.png" width="890" height="1010" loading="lazy" alt="QR code de localisation Google Maps de MECATRO ALPHA">
-          <p data-fr="Scannez avec l'appareil photo : notre fiche Google Maps s'ouvre sur votre téléphone, avec le bouton « Itinéraire »." data-en="Scan with your camera: our Google Maps listing opens on your phone, with the “Directions” button.">Scannez avec l'appareil photo : notre fiche Google Maps s'ouvre sur votre téléphone, avec le bouton « Itinéraire ».</p>
+          <img class="iti-qrimg" src="assets/qr_localisation_mecatro_alpha_v2.png" width="890" height="1010" loading="lazy" alt="QR code de localisation Google Maps du Garage Moderne Mecatro Alpha">
+          <p data-fr="Scannez avec l'appareil photo : Google Maps s'ouvre sur le point exact du garage, avec le bouton « Itinéraire »." data-en="Scan with your camera: Google Maps opens at the garage's exact point, with the “Directions” button.">Scannez avec l'appareil photo : Google Maps s'ouvre sur le point exact du garage, avec le bouton « Itinéraire ».</p>
         </div>
       </div>
       <div class="iti-modal iti-lightbox" id="itiPhoto" hidden role="dialog" aria-modal="true" aria-labelledby="itiPhotoCap">
         <figure class="iti-lb">
           <button class="iti-close" type="button" aria-label="Fermer / Close">×</button>
-          <img src="assets/facade-atelier.webp" width="1600" height="1205" loading="lazy" decoding="async" alt="Façade et portail d'entrée de l'atelier MECATRO ALPHA à Bastos">
-          <figcaption id="itiPhotoCap" data-fr="<b>Entrée MECATRO ALPHA</b> — Juste à côté de l'ancienne Ambassade de Suisse (ancien Camtel), Bastos" data-en="<b>MECATRO ALPHA entrance</b> — Right next to the former Swiss Embassy (former Camtel), Bastos"><b>Entrée MECATRO ALPHA</b> — Juste à côté de l'ancienne Ambassade de Suisse (ancien Camtel), Bastos</figcaption>
+          <img src="assets/facade-atelier.webp" width="1600" height="1205" loading="lazy" decoding="async" alt="Façade et portail d'entrée de l'atelier du Garage Moderne Mecatro Alpha à Bastos">
+          <figcaption id="itiPhotoCap" data-fr="<b>Entrée du Garage Moderne Mecatro Alpha</b> — Immédiatement au nord de l'ancienne Ambassade de Suisse, Bastos" data-en="<b>Garage Moderne Mecatro Alpha entrance</b> — Immediately north of the former Swiss Embassy, Bastos"><b>Entrée du Garage Moderne Mecatro Alpha</b> — Immédiatement au nord de l'ancienne Ambassade de Suisse, Bastos</figcaption>
         </figure>
       </div>
     </section>
   </main>
 
-  <footer class="footer"><div class="wrap footer-main"><a href="index.html" aria-label="MECATRO ALPHA — accueil"><img src="assets/logo-mecatro-alpha-sombre.webp" alt="MECATRO ALPHA" loading="lazy" decoding="async"></a><p data-fr="Un service de qualité à votre portée." data-en="Quality service within your reach.">Un service de qualité à votre portée.</p><div class="footer-links"><a href="services.html" data-fr="Services" data-en="Services">Services</a><a href="pieces.html" data-fr="Pièces" data-en="Parts">Pièces</a><a href="diagnostic.html" data-fr="Diagnostic" data-en="Diagnostics">Diagnostic</a><a href="rendez-vous.html" data-fr="Rendez-vous" data-en="Booking">Rendez-vous</a><a href="localisation.html" data-fr="Contact &amp; Localisation" data-en="Contact &amp; Location">Contact &amp; Localisation</a><a href="credits.html" data-fr="Crédits photos" data-en="Photo credits">Crédits photos</a></div></div><div class="wrap footer-bottom"><span>© <span id="year"></span> MECATRO ALPHA. <span data-fr="Tous droits réservés." data-en="All rights reserved.">Tous droits réservés.</span></span><span>MECHANICAL · ELECTRICAL · ELECTRONICS · PROGRAMMING</span></div></footer>
-  <a class="whatsapp-float" href="https://wa.me/237695821512" target="_blank" rel="noopener" aria-label="WhatsApp MECATRO ALPHA"><span>WhatsApp</span></a>
+  <footer class="footer"><div class="wrap footer-main"><a href="index.html" aria-label="Garage Moderne Mecatro Alpha — accueil"><img src="assets/logo-mecatro-alpha-sombre.webp" alt="Garage Moderne Mecatro Alpha" loading="lazy" decoding="async"></a><p data-fr="Un service de qualité à votre portée." data-en="Quality service within your reach.">Un service de qualité à votre portée.</p><div class="footer-links"><a href="services.html" data-fr="Services" data-en="Services">Services</a><a href="pieces.html" data-fr="Pièces" data-en="Parts">Pièces</a><a href="diagnostic.html" data-fr="Diagnostic" data-en="Diagnostics">Diagnostic</a><a href="rendez-vous.html" data-fr="Rendez-vous" data-en="Booking">Rendez-vous</a><a href="localisation.html" data-fr="Contact &amp; Localisation" data-en="Contact &amp; Location">Contact &amp; Localisation</a><a href="credits.html" data-fr="Crédits photos" data-en="Photo credits">Crédits photos</a></div></div><div class="wrap footer-bottom"><span>© <span id="year"></span> Garage Moderne Mecatro Alpha. <span data-fr="Tous droits réservés." data-en="All rights reserved.">Tous droits réservés.</span></span><span>MECHANICAL · ELECTRICAL · ELECTRONICS · PROGRAMMING</span></div></footer>
+  <a class="whatsapp-float" href="https://wa.me/237695821512" target="_blank" rel="noopener" aria-label="WhatsApp Garage Moderne Mecatro Alpha"><span>WhatsApp</span></a>
   <script src="config.js"></script><script src="js/api.js"></script><script src="app.js"></script><script src="js/barre-services.js"></script><script src="js/localisation.js"></script><script src="js/itineraire.js"></script>
 </body>
 </html>

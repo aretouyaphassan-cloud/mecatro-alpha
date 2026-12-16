@@ -1,4 +1,4 @@
-/* Bannière d'accueil MECATRO ALPHA (module). Ordre de lecture, en boucle :
+/* Bannière d'accueil Garage Moderne Mecatro Alpha (module). Ordre de lecture, en boucle :
    1. la vidéo de la bannière (la bâche s'envole et découvre le logo), en entier ;
    2. la vidéo de montage, en entier ;
    3. cinq marques, une seule fois chacune (vraies photos détourées, 3 angles, logo 3D fin) ; puis la boucle reprend en 1.
@@ -12,6 +12,9 @@ function init() {
   const $ = (s, r = hero) => r.querySelector(s);
   const lang = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Téléphones et tablettes : version légère (petites photos, une seule voiture en mémoire, pas d'effet continu). Même condition dans photo.css.
+  const lite = matchMedia('(hover:none), (max-width:850px)').matches;
+  const pic = src => (lite ? src.replace('voitures/', 'voitures/m/') : src);
   const S = (fr, en) => ({ fr, en });
   const SA = 'CC BY-SA 4.0';
   const A = { front: S('Face', 'Front'), front34: S('3/4 avant', 'Front 3/4'), side: S('Profil', 'Side'), rear34: S('3/4 arrière', 'Rear 3/4'), rear: S('Arrière', 'Rear') };
@@ -174,9 +177,13 @@ function init() {
   function createPhotoStage(host) {
     const rig = el('div', 'ph-rig'); host.prepend(rig);
     const cache = {};
-    let cur = null, running = false, raf = 0, px = 0, py = 0, tx = 0, ty = 0;
+    let want = null, cur = null, running = false, raf = 0, px = 0, py = 0, tx = 0, ty = 0;
     const load = p => cache[p.src] || (cache[p.src] = new Promise((res, rej) => {
       const car = el('div', 'ph-car face-' + (p.face || 'r'));
+      if (lite) {
+        car.innerHTML = '<div class="ph-shadow"></div><div class="ph-body"><img class="ph-img" alt=""></div>';
+        const im = car.querySelector('.ph-img'); im.onload = () => res(car); im.onerror = e => { delete cache[p.src]; rej(e); }; im.src = pic(p.src); return;
+      }
       car.innerHTML = '<div class="ph-shadow"></div><div class="ph-body"><img class="ph-img" alt=""><i class="ph-sheen"></i><img class="ph-refl" alt=""></div>';
       const img = car.querySelector('.ph-img'), refl = car.querySelector('.ph-refl'), sheen = car.querySelector('.ph-sheen');
       sheen.style.webkitMaskImage = sheen.style.maskImage = 'url(' + p.src + ')';
@@ -189,13 +196,16 @@ function init() {
       px += (tx - px) * 0.06; py += (ty - py) * 0.06;
       rig.style.transform = 'rotateY(' + (px * 10).toFixed(2) + 'deg) rotateX(' + (-py * 5).toFixed(2) + 'deg)';
     }
-    const start = () => { if (!running) { running = true; raf = requestAnimationFrame(frame); } };
+    const start = () => { if (!running && !lite) { running = true; raf = requestAnimationFrame(frame); } };
     return {
       // soft : simple changement d'angle (fondu tournant) ; sinon entrée d'un nouveau véhicule
       show(p, soft) {
         start();
-        return load(p).then(car => {
-          if (cur && cur !== car) { const old = cur; old.classList.remove('on', 'on-soft'); old.classList.add(soft ? 'off-soft' : 'off'); setTimeout(() => old.classList.remove('off', 'off-soft'), 800); }
+        const job = want = load(p);
+        return job.then(car => {
+          job.car = car;
+          if (want !== job) return true; // photo arrivée en retard : une autre voiture a été demandée entre-temps
+          if (cur && cur !== car) { const old = cur; old.classList.remove('on', 'on-soft'); old.classList.add(soft ? 'off-soft' : 'off'); setTimeout(() => { old.classList.remove('off', 'off-soft'); if (lite && old !== cur) { old.remove(); for (const k in cache) if (cache[k].car === old) delete cache[k]; } }, 800); }
           if (!car.parentNode) rig.append(car);
           car.classList.remove('on', 'on-soft', 'off', 'off-soft'); void car.offsetWidth; car.classList.add(soft ? 'on-soft' : 'on'); cur = car;
           return true;
@@ -215,7 +225,7 @@ function init() {
     [...angleBar.children].forEach((b, n) => { b.classList.toggle('on', n === angle); b.setAttribute('aria-pressed', n === angle ? 'true' : 'false'); });
     studio.show(m.angles[angle], !first);
     setCredit();
-    m.angles.forEach(a => studio.preload(a));
+    if (lite) { const n = m.angles[angle + 1]; if (n) studio.preload(n); } else m.angles.forEach(a => studio.preload(a));
     clearTimeout(angleTimer);
     if (!angleLocked && !paused && visible && angle < m.angles.length - 1) angleTimer = setTimeout(() => setAngle(angle + 1), SLIDE_MS / m.angles.length);
     if (angleLocked && !paused && visible) schedule(SLIDE_MS); // le visiteur regarde : on lui laisse le temps
@@ -226,10 +236,10 @@ function init() {
   const intro = $('#intro'), stage = $('#introStage'), introVideo = $('#introVideo'), reveal = $('#introReveal');
   function setProgress(i, ms) {
     tabs.forEach((t, k) => {
-      const bar = t.querySelector('b'); bar.style.transition = 'none'; bar.style.width = k < i ? '100%' : '0%';
+      const bar = t.querySelector('b'); bar.style.transition = 'none'; bar.style.transform = k < i ? 'none' : 'scaleX(0)';
       t.classList.toggle('on', k === i); t.setAttribute('aria-current', k === i ? 'true' : 'false');
     });
-    if (ms && !paused) { const bar = tabs[i].querySelector('b'); bar.getBoundingClientRect(); bar.style.transition = 'width ' + ms + 'ms linear'; bar.style.width = '100%'; }
+    if (ms && !paused) { const bar = tabs[i].querySelector('b'); bar.getBoundingClientRect(); bar.style.transition = 'transform ' + ms + 'ms linear'; bar.style.transform = 'scaleX(1)'; }
   }
   const schedule = ms => { clearTimeout(timer); timer = setTimeout(next, ms); setProgress(current, ms); };
   const next = () => (current + 1 >= MODELS.length && !reduce ? playIntro() : go(current + 1)); // fin de boucle : retour à la vidéo de la bannière
@@ -258,7 +268,7 @@ function init() {
     if (studio) { if (paused || !visible) studio.stop(); else studio.resume(); }
     setAngle(angle, changed);
     if (!paused && visible) schedule(SLIDE_MS); else setProgress(current, 0);
-    const nx = MODELS[(current + 1) % MODELS.length]; if (nx.angles && studio) studio.preload(nx.angles[0]);
+    const nx = MODELS[(current + 1) % MODELS.length]; if (nx.angles && studio && !lite) studio.preload(nx.angles[0]);
   }
   film.addEventListener('ended', () => { if (current >= 0 && MODELS[current].film && !paused && phase === 'show') next(); });
   film.addEventListener('error', () => { if (current >= 0 && MODELS[current].film && phase === 'show') schedule(4000); });
@@ -337,7 +347,7 @@ function init() {
   function playIntro() { // toujours depuis la première image
     clearTimeout(timer); clearTimeout(angleTimer); clearTimeout(outro); film.pause(); if (studio) studio.stop();
     phase = 'intro'; started = true; hero.classList.remove('logo-fly');
-    tabs.forEach(t => { t.classList.remove('on'); const b = t.querySelector('b'); b.style.transition = 'none'; b.style.width = '0%'; });
+    tabs.forEach(t => { t.classList.remove('on'); const b = t.querySelector('b'); b.style.transition = 'none'; b.style.transform = 'scaleX(0)'; });
     intro.classList.remove('slogan-on'); wipe.pause(); wipe.currentTime = 0;
     hero.dataset.state = 'intro'; fit();
     introVideo.currentTime = 0;
@@ -371,5 +381,6 @@ function init() {
   }, 1000);
   if (reduce || qs.has('sans-intro') || asked) { hero.dataset.state = 'show'; started = true; go(asked ? Math.min(MODELS.length - 1, asked - 1) : 0); }
   else playIntro();
-  if (studio) MODELS.forEach(m => m.angles && studio.preload(m.angles[0])); // prépare les photos pendant l'intro
+  if (studio && lite) studio.preload(MODELS[1].angles[0]);
+  else if (studio) MODELS.forEach(m => m.angles && studio.preload(m.angles[0])); // prépare les photos pendant l'intro
 }

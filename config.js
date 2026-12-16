@@ -13,8 +13,8 @@ window.MECATRO_CONFIG = {
   /* En-tête des factures. Les mentions légales (NIU, RCCM, régime fiscal…) sont à fournir par le garage
      et son comptable : tant que legalLine est vide, rien d'inventé n'est imprimé. */
   garage: {
-    name: 'MECATRO ALPHA',
-    address: 'Bastos, juste à côté de l\'ancienne Ambassade de Suisse (ancien Camtel) — Yaoundé, Cameroun',
+    name: 'Garage Moderne Mecatro Alpha',
+    address: 'Bastos, Yaoundé, Cameroun — côté est de la rue, immédiatement au nord de l\'ancienne Ambassade de Suisse',
     phone: '+237 695 82 15 12',
     legalLine: ''
   }

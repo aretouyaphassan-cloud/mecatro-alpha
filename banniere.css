@@ -99,7 +99,7 @@
 .show-tab .brand-word{font-size:9px;letter-spacing:.1em}
 .show-tab span{font-size:10px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .show-tab i{grid-column:1/-1;height:2px;background:#ffffff1f;position:relative;overflow:hidden}
-.show-tab b{position:absolute;top:0;right:auto;bottom:0;left:0;inset:0 auto 0 0;width:0;background:var(--accent)}
+.show-tab b{position:absolute;top:0;right:auto;bottom:0;left:0;inset:0 auto 0 0;width:100%;transform:scaleX(0);transform-origin:0 50%;background:var(--accent)}
 .showcase-pause{all:unset;cursor:pointer;width:34px;height:34px;border:1px solid #ffffff26;border-radius:50%;display:grid;place-items:center;flex-shrink:0;opacity:.7}
 .showcase-pause svg{width:12px;height:12px;fill:#fff}
 .showcase-pause:hover{border-color:var(--accent);opacity:1}

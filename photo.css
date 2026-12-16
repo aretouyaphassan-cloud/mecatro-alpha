@@ -316,3 +316,26 @@ main .diagnostic h1 em,main .diagnostic h2 em,main h1 em,main h2 em{color:var(--
   *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
   .unveil-skip,.showcase-pause,.sr-angles{background:rgba(20,22,26,.62)!important}
 }
+
+/* Téléphones et tablettes : aucun effet continu en relief (il occupait 95 % du processeur d'un téléphone lent et saturait la mémoire graphique).
+   Les entrées en fondu restent. Même condition que « lite » dans js/vitrine.js et js/marques.js. */
+@media (hover:none),(max-width:850px){
+  .sr-stage{perspective:none}
+  .ph-rig,.ph-car,.b3d-in{transform-style:flat!important;will-change:auto!important}
+  .b3d{perspective:none;filter:none}
+  .b3d-in{animation:none!important;transform:none!important}
+  .b3d-in svg{transform:translate(calc((2 - var(--z))*.9px),calc((2 - var(--z))*.9px))}
+  .ph-body,.ph-shadow{animation:none!important}
+  .ph-shadow,.ph-img{filter:none!important}
+  .ph-car.on,.ph-car.on-soft{animation:liteIn .6s ease both!important}
+  .ph-car.off,.ph-car.off-soft{animation:liteOut .4s ease both!important}
+  .showroom-backdrop img,.sr-dot:after{animation:none!important}
+  .sr-word span{will-change:auto}
+  .sr-word.in span{animation:liteWord .7s ease .15s forwards!important}
+  .slide.active .slide-model .ch{animation:none}
+  .slide.active .slide-model{animation:liteFade .6s ease both}
+}
+@keyframes liteIn{from{opacity:0;transform:translateX(-44%)}to{opacity:1;transform:translateX(-50%)}}
+@keyframes liteOut{from{opacity:1;transform:translateX(-50%)}to{opacity:0;transform:translateX(-56%)}}
+@keyframes liteWord{from{opacity:0;transform:translateY(12%)}to{opacity:1;transform:none}}
+@keyframes liteFade{from{opacity:0}to{opacity:1}}

@@ -13,6 +13,6 @@ window.MA_brandSvg = (id, cls) => {
 /* Logo 3D fin : le même tracé empilé sur quelques couches (tranche sombre, face chromée), animé en CSS. */
 window.MA_brand3d = id => {
   const b = window.MA_BRANDS[id]; if (!b || !b.d) return '';
-  const N = 7, u = 'c3d' + id, face = k => '<svg viewBox="0 0 24 24" style="--z:' + k + '" aria-hidden="true"><path fill="' + (k === N - 1 ? 'url(#' + u + ')' : k === N - 2 ? '#fff' : '#6d737a') + '" fill-rule="evenodd" d="' + b.d + '"/></svg>';
+  const N = matchMedia('(hover:none), (max-width:850px)').matches ? 3 : 7, u = 'c3d' + id, face = k => '<svg viewBox="0 0 24 24" style="--z:' + k + '" aria-hidden="true"><path fill="' + (k === N - 1 ? 'url(#' + u + ')' : k === N - 2 ? '#fff' : '#6d737a') + '" fill-rule="evenodd" d="' + b.d + '"/></svg>';
   return '<span class="b3d" role="img" aria-label="' + b.name + '"><svg width="0" height="0" aria-hidden="true"><defs><linearGradient id="' + u + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".38" stop-color="#c3c9cf"/><stop offset=".52" stop-color="#f7f9fa"/><stop offset=".74" stop-color="#8d959d"/><stop offset="1" stop-color="#e9edf0"/></linearGradient></defs></svg><span class="b3d-in">' + Array.from({ length: N }, (_, k) => face(k)).join('') + '</span></span>';
 };

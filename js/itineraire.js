@@ -34,10 +34,11 @@
   });
   const root = document.getElementById('itineraire');
   if (!root) return;
-  const DEST = 'VGV8+XV2, Yaoundé';
+  // Point exact du garage (zone coloriée par le garage sur la vue satellite) = Plus Code VGW8+2RJ. VGV8+XV2 est la fiche de l'ancienne Ambassade de Suisse : ne pas l'utiliser.
+  const DEST = '3.895077,11.517027';
   const L = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
   const map = root.querySelector('#itiMap');
-  const placeUrl = () => 'https://maps.google.com/maps?q=' + encodeURIComponent(DEST) + '&z=16&hl=' + L() + '&output=embed';
+  const placeUrl = () => 'https://maps.google.com/maps?q=' + encodeURIComponent(DEST) + '&z=18&hl=' + L() + '&output=embed';
   // La carte n'est chargée que lorsque la section approche de l'écran (économie de données mobiles).
   const start = () => { if (!map.getAttribute('src')) map.src = placeUrl(); };
   if ('IntersectionObserver' in window) {
