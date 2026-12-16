@@ -28,8 +28,8 @@
     none: { fr: 'Aucune pièce ne correspond. Écrivez-nous : nous la cherchons pour vous.', en: 'No matching part. Message us: we will look for it.' },
     count: { fr: n => n + ' pièce' + (n > 1 ? 's' : ''), en: n => n + ' part' + (n > 1 ? 's' : '') },
     msg: {
-      fr: (p, b) => 'Bonjour Garage Moderne Mecatro Alpha, je souhaite en savoir plus sur : ' + p + (b ? ' (' + b + ')' : '') + '. Mon véhicule (modèle, année) : ',
-      en: (p, b) => 'Hello Garage Moderne Mecatro Alpha, I would like to know more about: ' + p + (b ? ' (' + b + ')' : '') + '. My vehicle (model, year): '
+      fr: (p, b) => 'Bonjour Mecatro Alpha, je souhaite en savoir plus sur : ' + p + (b ? ' (' + b + ')' : '') + '. Mon véhicule (modèle, année) : ',
+      en: (p, b) => 'Hello Mecatro Alpha, I would like to know more about: ' + p + (b ? ' (' + b + ')' : '') + '. My vehicle (model, year): '
     }
   };
   const ICON = {

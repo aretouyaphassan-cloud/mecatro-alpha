@@ -67,7 +67,7 @@
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-fr][data-en]').forEach(el => { el.textContent = el.dataset[lang]; });
     $('langToggle').textContent = lang === 'fr' ? 'EN' : 'FR';
-    document.title = (lang === 'fr' ? 'Votre avis' : 'Your feedback') + ' — Garage Moderne Mecatro Alpha';
+    document.title = (lang === 'fr' ? 'Votre avis' : 'Your feedback') + ' — Mecatro Alpha';
     renderContext();
     if (errorKey && !$('stateError').hidden) showError(errorKey);
   }

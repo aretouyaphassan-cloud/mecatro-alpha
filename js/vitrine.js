@@ -1,4 +1,4 @@
-/* Bannière d'accueil Garage Moderne Mecatro Alpha (module). Ordre de lecture, en boucle :
+/* Bannière d'accueil Mecatro Alpha (module). Ordre de lecture, en boucle :
    1. la vidéo de la bannière (la bâche s'envole et découvre le logo), en entier ;
    2. la vidéo de montage, en entier ;
    3. cinq marques, une seule fois chacune (vraies photos détourées, 3 angles, logo 3D fin) ; puis la boucle reprend en 1.

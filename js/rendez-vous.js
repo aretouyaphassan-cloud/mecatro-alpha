@@ -36,12 +36,12 @@
     const d = date.toLocaleDateString(L() === 'fr' ? 'fr-FR' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     const ref = MA.newReference('RV');
     const opt = n => form.elements[n].selectedOptions[0].textContent;
-    const fr = ['Bonjour Garage Moderne Mecatro Alpha, je souhaite prendre rendez-vous.', '',
+    const fr = ['Bonjour Mecatro Alpha, je souhaite prendre rendez-vous.', '',
       'Référence : ' + ref,
       'Nom : ' + v('nom'), 'Téléphone : ' + v('tel')].concat(v('email') ? ['E-mail : ' + v('email')] : [],
       ['Véhicule : ' + v('vehicule'), 'Service : ' + opt('service'), 'Date souhaitée : ' + d, 'Heure souhaitée : ' + opt('heure')],
       v('note') ? ['Description : ' + v('note')] : [], ['', 'Merci de me confirmer le créneau.']);
-    const en = ['Hello Garage Moderne Mecatro Alpha, I would like to book an appointment.', '',
+    const en = ['Hello Mecatro Alpha, I would like to book an appointment.', '',
       'Reference: ' + ref,
       'Name: ' + v('nom'), 'Phone: ' + v('tel')].concat(v('email') ? ['E-mail: ' + v('email')] : [],
       ['Vehicle: ' + v('vehicule'), 'Service: ' + opt('service'), 'Preferred date: ' + d, 'Preferred time: ' + opt('heure')],

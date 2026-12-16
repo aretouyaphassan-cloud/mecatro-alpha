@@ -1,4 +1,4 @@
-/* Navigation générale du Garage Moderne Mecatro Alpha (toutes les pages publiques) :
+/* Navigation générale de Mecatro Alpha (toutes les pages publiques) :
    1. barre fixe en bas (mobile et tablette) : Accueil · Diagnostic · Rendez-vous · Localisation.
       Chaque entrée mène à sa page ; seule l'entrée de la page affichée est allumée (aucune sur Services ou Pièces).
       Une fine barre de progression indique la position de lecture dans la page.
