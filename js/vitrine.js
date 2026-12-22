@@ -1,8 +1,8 @@
 /* Bannière d'accueil Mecatro Alpha (module). Ordre de lecture, en boucle :
-   1. la vidéo de la bannière (la bâche s'envole et découvre le logo), en entier ;
-   2. la vidéo de montage, en entier ;
-   3. cinq marques, une seule fois chacune (vraies photos détourées, 3 angles, logo 3D fin) ; puis la boucle reprend en 1.
-   Un clic sur « Accueil » (menu, barre du bas, logo) relance la vidéo de la bannière à zéro.
+   1. la vidéo de montage, en entier ;
+   2. trois véhicules, une seule fois chacun (Mercedes, Toyota Prado, BMW ; vraies photos détourées, 3 angles, logo 3D fin) ;
+   3. la publicité de la marque (la bâche s'envole et découvre le logo), en entier ; puis la boucle reprend en 1.
+   Un clic sur « Accueil » (menu, barre du bas, logo) relance la bannière au début (le montage).
    Hors écran ou onglet masqué : la vidéo se met en pause et reprend où elle en était, elle n'est jamais coupée.
    Caractéristiques indicatives (selon génération, version et marché) : à faire valider par le garage. */
 const hero = document.getElementById('home');
@@ -33,16 +33,6 @@ function init() {
         [S('Boîte', 'Gearbox'), S('AMG Speedshift 9 rapports', 'AMG Speedshift 9-speed')],
         [S('Transmission', 'Drivetrain'), S('Intégrale 4MATIC+', '4MATIC+ all-wheel drive')],
         [S('Chez nous', 'In our workshop'), S('Diagnostic, suspension pneumatique, électronique', 'Diagnostics, air suspension, electronics')]] },
-    { brand: 'bmw', model: 'X5', word: 'X5', tab: 'X5',
-      kind: S('SUV premium · génération G05 (2018–)', 'Premium SUV · G05 generation (2018–)'),
-      angles: [
-        { src: 'assets/voitures/bmw-a.webp', face: 'r', label: A.front, by: 'Dinkun Chen', page: W('BMW_X5_(G05)_China_(15).jpg') },
-        { src: 'assets/voitures/bmw-b.webp', face: 'r', label: A.front34, by: 'Dinkun Chen', page: W('BMW_X5_(G05)_China_(21).jpg') },
-        { src: 'assets/voitures/bmw-c.webp', face: 'l', label: A.rear34, by: 'Alexander-93', page: W('BMW_X5_M_(G05)_1X7A7047.jpg') }],
-      specs: [[S('Moteur', 'Engine'), S('Essence 6 cyl. 3.0 / V8 4.4 · Diesel 3.0', 'Petrol 3.0 six / 4.4 V8 · Diesel 3.0')],
-        [S('Boîte', 'Gearbox'), S('Automatique Steptronic 8 rapports', '8-speed Steptronic automatic')],
-        [S('Transmission', 'Drivetrain'), S('Intégrale xDrive', 'xDrive all-wheel drive')],
-        [S('Chez nous', 'In our workshop'), S('Diagnostic, codage, électricité', 'Diagnostics, coding, electrics')]] },
     { brand: 'toyota', model: 'Land Cruiser Prado', word: 'Prado', tab: 'Prado 70th',
       kind: S('Série « 70e anniversaire » · génération J150 (2021)', '"70th Anniversary" edition · J150 generation (2021)'),
       angles: [
@@ -53,26 +43,16 @@ function init() {
         [S('Boîte', 'Gearbox'), S('Automatique 6 rapports', '6-speed automatic')],
         [S('Transmission', 'Drivetrain'), S('4x4 permanent', 'Full-time 4WD')],
         [S('Chez nous', 'In our workshop'), S('Injection diesel, train roulant', 'Diesel injection, running gear')]] },
-    { brand: 'hyundai', model: 'Tucson', word: 'Tucson', tab: 'Tucson',
-      kind: S('SUV compact · génération LM / ix35 (2009–2015)', 'Compact SUV · LM / ix35 generation (2009–2015)'),
+    { brand: 'bmw', model: 'X5', word: 'X5', tab: 'X5',
+      kind: S('SUV premium · génération G05 (2018–)', 'Premium SUV · G05 generation (2018–)'),
       angles: [
-        { src: 'assets/voitures/tucson.webp', face: 'r', label: A.front34, by: 'Dinkun Chen', page: W('HYUNDAI_TUCSON,_iX35_(LM)_China_(12).jpg') },
-        { src: 'assets/voitures/tucson-b.webp', face: 'r', label: A.front, by: 'Dinkun Chen', page: W('HYUNDAI_TUCSON,_iX35_(LM)_China_(5).jpg') },
-        { src: 'assets/voitures/tucson-c.webp', face: 'l', label: A.rear34, by: 'Dinkun Chen', page: W('HYUNDAI_TUCSON,_iX35_(LM)_China_(44).jpg') }],
-      specs: [[S('Moteur', 'Engine'), S('Essence 2.0 / 2.4 · Diesel 2.0 CRDi', 'Petrol 2.0 / 2.4 · Diesel 2.0 CRDi')],
-        [S('Boîte', 'Gearbox'), S('Automatique ou manuelle', 'Automatic or manual')],
-        [S('Transmission', 'Drivetrain'), S('Traction ou intégrale', 'FWD or AWD')],
-        [S('Chez nous', 'In our workshop'), S('Électronique, capteurs, entretien', 'Electronics, sensors, servicing')]] },
-    { brand: 'mitsubishi', model: 'Pajero', word: 'Pajero', tab: 'Pajero',
-      kind: S('SUV 4x4 · génération V80 (2006–2021)', '4x4 SUV · V80 generation (2006–2021)'),
-      angles: [
-        { src: 'assets/voitures/pajero.webp', face: 'r', label: A.front34, by: 'Dinkun Chen', page: W('MITSUBISHI_PAJERO_(V80-,_NS,_NT,_NW,_NX)_China_(12).jpg') },
-        { src: 'assets/voitures/pajero-b.webp', face: 'r', label: A.front, by: 'Dinkun Chen', page: W('MITSUBISHI_PAJERO_(V80-,_NS,_NT,_NW,_NX)_China_(7).jpg') },
-        { src: 'assets/voitures/pajero-c.webp', face: 'l', label: A.rear34, by: 'Dinkun Chen', page: W('MITSUBISHI_PAJERO_(V80-,_NS,_NT,_NW,_NX)_China_(27).jpg') }],
-      specs: [[S('Moteur', 'Engine'), S('Diesel 3.2 DI-D · Essence V6', 'Diesel 3.2 DI-D · Petrol V6')],
-        [S('Boîte', 'Gearbox'), S('Automatique ou manuelle', 'Automatic or manual')],
-        [S('Transmission', 'Drivetrain'), S('4x4 Super Select', 'Super Select 4WD')],
-        [S('Chez nous', 'In our workshop'), S('Mécanique lourde, électricité', 'Heavy mechanics, electrics')]] }
+        { src: 'assets/voitures/bmw-a.webp', face: 'r', label: A.front, by: 'Dinkun Chen', page: W('BMW_X5_(G05)_China_(15).jpg') },
+        { src: 'assets/voitures/bmw-b.webp', face: 'r', label: A.front34, by: 'Dinkun Chen', page: W('BMW_X5_(G05)_China_(21).jpg') },
+        { src: 'assets/voitures/bmw-c.webp', face: 'l', label: A.rear34, by: 'Alexander-93', page: W('BMW_X5_M_(G05)_1X7A7047.jpg') }],
+      specs: [[S('Moteur', 'Engine'), S('Essence 6 cyl. 3.0 / V8 4.4 · Diesel 3.0', 'Petrol 3.0 six / 4.4 V8 · Diesel 3.0')],
+        [S('Boîte', 'Gearbox'), S('Automatique Steptronic 8 rapports', '8-speed Steptronic automatic')],
+        [S('Transmission', 'Drivetrain'), S('Intégrale xDrive', 'xDrive all-wheel drive')],
+        [S('Chez nous', 'In our workshop'), S('Diagnostic, codage, électricité', 'Diagnostics, coding, electrics')]] }
   ];
   const T = {
     diag: S('Diagnostic pour ma ', 'Diagnose my '), parts: S('Pièces ', 'Parts · '),
@@ -242,7 +222,7 @@ function init() {
     if (ms && !paused) { const bar = tabs[i].querySelector('b'); bar.getBoundingClientRect(); bar.style.transition = 'transform ' + ms + 'ms linear'; bar.style.transform = 'scaleX(1)'; }
   }
   const schedule = ms => { clearTimeout(timer); timer = setTimeout(next, ms); setProgress(current, ms); };
-  const next = () => (current + 1 >= MODELS.length && !reduce ? playIntro() : go(current + 1)); // fin de boucle : retour à la vidéo de la bannière
+  const next = () => (current + 1 >= MODELS.length && !reduce ? playIntro() : go(current + 1)); // fin de boucle : publicité de la marque, puis retour au montage
   function go(i, resume) {
     if (phase === 'intro') endIntro();
     clearTimeout(timer); clearTimeout(angleTimer);
@@ -369,7 +349,7 @@ function init() {
     const u = new URL(a.href, location.href);
     if (u.origin !== location.origin || u.hash || u.search || u.pathname.replace(/index\.html$/, '') !== location.pathname.replace(/index\.html$/, '')) return;
     e.preventDefault(); scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
-    if (!reduce) { if (paused) setPaused(false); visible = true; playIntro(); }
+    if (!reduce) { if (paused) setPaused(false); visible = true; hero.dataset.state = 'show'; started = true; go(0); }
   });
   // Sécurité réseau : si la vidéo en cours n'avance plus du tout pendant 8 s, la bannière passe à la suite au lieu de rester figée.
   let seen = -1, since = 0;
@@ -379,8 +359,8 @@ function init() {
     if (v.currentTime !== seen) { seen = v.currentTime; since = 0; return; }
     if (++since >= 8) { since = 0; phase === 'intro' ? go(0) : next(); }
   }, 1000);
-  if (reduce || qs.has('sans-intro') || asked) { hero.dataset.state = 'show'; started = true; go(asked ? Math.min(MODELS.length - 1, asked - 1) : 0); }
-  else playIntro();
+  // La bannière commence par le montage ; la publicité de la marque vient en fin de boucle.
+  hero.dataset.state = 'show'; started = true; go(asked ? Math.min(MODELS.length - 1, asked - 1) : 0);
   if (studio && lite) studio.preload(MODELS[1].angles[0]);
-  else if (studio) MODELS.forEach(m => m.angles && studio.preload(m.angles[0])); // prépare les photos pendant l'intro
+  else if (studio) MODELS.forEach(m => m.angles && studio.preload(m.angles[0])); // prépare les images pendant le montage
 }
