@@ -1,6 +1,6 @@
 /* Bannière d'accueil Mecatro Alpha (module). Ordre de lecture, en boucle :
    1. la vidéo de montage, en entier ;
-   2. le film « Gros véhicules » (vraies vidéos et photos du garage), en entier ;
+   2. le film « Notre atelier » (vraies vidéos et photos du garage), en entier ;
    3. cinq véhicules, une seule fois chacun (Mercedes, Toyota, BMW, Audi, Volkswagen, les marques de la carte de visite ; rendus Blender détourés, 3 angles, logo 3D fin) ;
    4. la publicité de la marque (la bâche s'envole et découvre le logo), en entier ; puis la boucle reprend en 1.
    Un clic sur « Accueil » (menu, barre du bas, logo) relance la bannière au début (le montage).
@@ -23,7 +23,7 @@ function init() {
   const MODELS = [
     { brand: '', model: S('Le montage', 'The assembly'), word: '', tab: S('Montage', 'Assembly'), film: true,
       kind: S('De la structure au véhicule fini', 'From bare structure to finished vehicle') },
-    { brand: '', model: S('Les gros véhicules', 'Big vehicles'), word: '', tab: S('Atelier', 'Workshop'), film: true, atelier: true,
+    { brand: '', model: S('Notre atelier', 'Our workshop'), word: '', tab: S('Atelier', 'Workshop'), film: true, atelier: true,
       kind: S('Classe G, GLE, Audi Q7, RAV4 : notre équipe au travail', 'G-Class, GLE, Audi Q7, RAV4: our team at work') },
     { brand: 'mercedes', model: 'GLE 63 S AMG', word: 'AMG', tab: 'GLE 63',
       kind: S('SUV hautes performances · génération W167 (2019–)', 'High-performance SUV · W167 generation (2019–)'),
