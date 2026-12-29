@@ -1322,7 +1322,9 @@ main>section.cta-band:not([hidden]){background:var(--night)!important;color:#fff
 
 /* ---- réglages ---- */
 .showroom{height:auto!important;min-height:0!important}
-.showcase-tabs{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+.showcase-tabs{grid-template-columns:repeat(7,minmax(0,1fr))!important}
+.sr-film video[hidden]{display:none!important}
+@media (min-width:851px) and (max-width:1250px){.show-tab{padding-left:9px!important;padding-right:6px!important;column-gap:6px!important}.show-tab span{font-size:12px!important}}
 .show-tab span{font-family:var(--font)!important;font-size:13px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important}
 .locate-btn,.locate-btn span{font-family:var(--font)!important;font-weight:500!important;font-size:13px!important;letter-spacing:0!important;text-transform:none!important}
 main form.ah-search input{box-shadow:none!important;min-height:0!important;outline:0!important;border-radius:0!important;background:none!important}
@@ -1504,11 +1506,11 @@ main .diagnostic h1 em,main .diagnostic h2 em,main h1 em,main h2 em{color:var(--
       </div>
       <h2 id="ahTitle" data-fr="À découvrir" data-en="Have a look">À découvrir</h2>
       <div class="ah-row" id="rowV" role="tabpanel">
-          <a class="ah-card car" href="#home" data-go="1" data-b3d="mercedes"><img src="assets/voitures/m/3d-gle-a.webp" alt="Mercedes-AMG GLE 63 S" loading="lazy"><div><strong>GLE 63 S AMG</strong><small>Mercedes-AMG</small></div></a>
-          <a class="ah-card car" href="#home" data-go="2" data-b3d="toyota"><img src="assets/voitures/m/3d-prado-a.webp" alt="Toyota Land Cruiser Prado" loading="lazy"><div><strong>Prado</strong><small>Toyota</small></div></a>
-          <a class="ah-card car" href="#home" data-go="3" data-b3d="bmw"><img src="assets/voitures/m/3d-x5-a.webp" alt="BMW X5 M" loading="lazy"><div><strong>X5 M</strong><small>BMW</small></div></a>
-          <a class="ah-card car" href="#home" data-go="4" data-b3d="audi"><img src="assets/voitures/m/3d-q7-a.webp" alt="Audi Q7" loading="lazy"><div><strong>Q7</strong><small>Audi</small></div></a>
-          <a class="ah-card car" href="#home" data-go="5" data-b3d="volkswagen"><img src="assets/voitures/m/3d-touareg-a.webp" alt="Volkswagen Touareg" loading="lazy"><div><strong>Touareg</strong><small>Volkswagen</small></div></a>
+          <a class="ah-card car" href="#home" data-go="2" data-b3d="mercedes"><img src="assets/voitures/m/3d-gle-a.webp" alt="Mercedes-AMG GLE 63 S" loading="lazy"><div><strong>GLE 63 S AMG</strong><small>Mercedes-AMG</small></div></a>
+          <a class="ah-card car" href="#home" data-go="3" data-b3d="toyota"><img src="assets/voitures/m/3d-prado-a.webp" alt="Toyota Land Cruiser Prado" loading="lazy"><div><strong>Prado</strong><small>Toyota</small></div></a>
+          <a class="ah-card car" href="#home" data-go="4" data-b3d="bmw"><img src="assets/voitures/m/3d-x5-a.webp" alt="BMW X5 M" loading="lazy"><div><strong>X5 M</strong><small>BMW</small></div></a>
+          <a class="ah-card car" href="#home" data-go="5" data-b3d="audi"><img src="assets/voitures/m/3d-q7-a.webp" alt="Audi Q7" loading="lazy"><div><strong>Q7</strong><small>Audi</small></div></a>
+          <a class="ah-card car" href="#home" data-go="6" data-b3d="volkswagen"><img src="assets/voitures/m/3d-touareg-a.webp" alt="Volkswagen Touareg" loading="lazy"><div><strong>Touareg</strong><small>Volkswagen</small></div></a>
       </div>
       <div class="ah-row" id="rowS" role="tabpanel" hidden></div>
       <div class="ah-row" id="rowP" role="tabpanel" hidden></div>

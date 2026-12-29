@@ -1,7 +1,8 @@
 /* Bannière d'accueil Mecatro Alpha (module). Ordre de lecture, en boucle :
    1. la vidéo de montage, en entier ;
-   2. cinq véhicules, une seule fois chacun (Mercedes, Toyota, BMW, Audi, Volkswagen, les marques de la carte de visite ; rendus Blender détourés, 3 angles, logo 3D fin) ;
-   3. la publicité de la marque (la bâche s'envole et découvre le logo), en entier ; puis la boucle reprend en 1.
+   2. le film « Gros véhicules » (vraies vidéos et photos du garage), en entier ;
+   3. cinq véhicules, une seule fois chacun (Mercedes, Toyota, BMW, Audi, Volkswagen, les marques de la carte de visite ; rendus Blender détourés, 3 angles, logo 3D fin) ;
+   4. la publicité de la marque (la bâche s'envole et découvre le logo), en entier ; puis la boucle reprend en 1.
    Un clic sur « Accueil » (menu, barre du bas, logo) relance la bannière au début (le montage).
    Hors écran ou onglet masqué : la vidéo se met en pause et reprend où elle en était, elle n'est jamais coupée.
    Caractéristiques indicatives (selon génération, version et marché) : à faire valider par le garage. */
@@ -22,6 +23,8 @@ function init() {
   const MODELS = [
     { brand: '', model: S('Le montage', 'The assembly'), word: '', tab: S('Montage', 'Assembly'), film: true,
       kind: S('De la structure au véhicule fini', 'From bare structure to finished vehicle') },
+    { brand: '', model: S('Les gros véhicules', 'Big vehicles'), word: '', tab: S('Atelier', 'Workshop'), film: true, atelier: true,
+      kind: S('Classe G, GLE, Audi Q7, RAV4 : notre équipe au travail', 'G-Class, GLE, Audi Q7, RAV4: our team at work') },
     { brand: 'mercedes', model: 'GLE 63 S AMG', word: 'AMG', tab: 'GLE 63',
       kind: S('SUV hautes performances · génération W167 (2019–)', 'High-performance SUV · W167 generation (2019–)'),
       angles: [
@@ -95,7 +98,15 @@ function init() {
   const frameEl = $('#srFrame'), slidesBox = $('#showcaseSlides'), tabsBox = $('#showcaseTabs'), pauseBtn = $('#showcasePause');
   const filmBox = $('#srFilm'), stageBox = $('#srStage'), cardsBox = $('#srCards'), linesSvg = $('#srLines'), credit = $('#srClay');
   if (linesSvg) linesSvg.remove();
-  const film = filmBox.querySelector('video');
+  const montage = filmBox.querySelector('video');
+  // Second film : fichier vertical sur téléphone, large sur ordinateur ; chargé seulement quand le montage est lancé.
+  const chantier = montage.cloneNode(false), fichier = 'assets/videos/chantier-' + (innerWidth < 850 && innerHeight > innerWidth ? 'tel' : 'ordi');
+  chantier.muted = true; chantier.preload = 'none'; chantier.poster = fichier + '.jpg'; chantier.src = fichier + '.mp4';
+  chantier.style.backgroundImage = 'url(' + fichier + '.jpg)'; chantier.style.objectPosition = '50% 30%'; chantier.hidden = true;
+  filmBox.append(chantier);
+  const films = [montage, chantier];
+  let film = montage;
+  const setFilm = m => { film = m.atelier ? chantier : montage; films.forEach(v => { v.hidden = v !== film; if (v !== film) v.pause(); }); };
   const wordBox = $('#srWord'), word = wordBox.querySelector('span');
   function fitWord() {
     word.style.fontSize = '100px';
@@ -120,7 +131,7 @@ function init() {
       (m.film ? '' : '<div class="slide-actions"><a class="btn btn-red" href="diagnostic.html"></a><a class="btn btn-ghost" href="pieces.html?marque=' + m.brand + '"></a></div>');
     splitTitle(s.querySelector('.slide-model'), m.model);
     slidesBox.append(s);
-    const tab = el('button', 'show-tab', (m.film ? FILM_ICON : svg(m.brand, 'tab-logo')) + '<span></span><i><b></b></i>');
+    const tab = el('button', 'show-tab', (m.atelier ? ICONS[3].replace('<svg ', '<svg class="tab-logo" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" ') : m.film ? FILM_ICON : svg(m.brand, 'tab-logo')) + '<span></span><i><b></b></i>');
     tab.type = 'button'; tab.addEventListener('click', () => go(i));
     tabsBox.append(tab);
     return s;
@@ -258,8 +269,10 @@ function init() {
     showWord(m);
     if (m.film) {
       if (studio) studio.stop();
+      setFilm(m);
+      if (!m.atelier) setTimeout(() => { chantier.preload = 'auto'; }, 3000);
       if (!resume) film.currentTime = 0;
-      const ms = Math.round((film.duration || 10) * 1000);
+      const ms = Math.round((film.duration || (m.atelier ? 12 : 10)) * 1000);
       setProgress(current, ms);
       if (!paused && visible) film.play().catch(() => schedule(ms));
       return; // la suite part à la fin de la vidéo (« ended »)
@@ -273,9 +286,11 @@ function init() {
     if (!paused && visible) schedule(SLIDE_MS); else setProgress(current, 0);
     const nx = MODELS[(current + 1) % MODELS.length]; if (nx.angles && studio && !lite) studio.preload(nx.angles[0]);
   }
-  film.addEventListener('ended', () => { if (current >= 0 && MODELS[current].film && !paused && phase === 'show') next(); });
-  film.addEventListener('error', () => { if (current >= 0 && MODELS[current].film && phase === 'show') schedule(4000); });
-  film.addEventListener('playing', () => { clearTimeout(timer); setProgress(current, Math.round((film.duration - film.currentTime) * 1000)); });
+  films.forEach(v => {
+    v.addEventListener('ended', () => { if (v === film && current >= 0 && MODELS[current].film && !paused && phase === 'show') next(); });
+    v.addEventListener('error', () => { if (v === film && current >= 0 && MODELS[current].film && phase === 'show') schedule(4000); });
+    v.addEventListener('playing', () => { if (v !== film) return; clearTimeout(timer); setProgress(current, Math.round((film.duration - film.currentTime) * 1000)); });
+  });
   // Pause (bouton, bannière hors écran, onglet masqué) puis reprise au même endroit : une vidéo n'est jamais coupée ni relancée.
   function halt() {
     clearTimeout(timer); clearTimeout(angleTimer);
@@ -384,6 +399,6 @@ function init() {
   }, 1000);
   // La bannière commence par le montage ; la publicité de la marque vient en fin de boucle.
   hero.dataset.state = 'show'; started = true; go(asked ? Math.min(MODELS.length - 1, asked - 1) : 0);
-  if (studio && lite) studio.preload(MODELS[1].angles[0]);
+  if (studio && lite) studio.preload(MODELS.find(m => m.angles).angles[0]);
   else if (studio) MODELS.forEach(m => m.angles && studio.preload(m.angles[0])); // prépare les images pendant le montage
 }
