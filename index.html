@@ -817,14 +817,14 @@ body.iti-lock{overflow:hidden}
    3. Cartes véhicules façon application. */
 
 /* ---------- 1. Vitrine ---------- */
-.showroom .ph-car{left:44%;width:min(72%,800px)}
+.showroom .ph-car{left:38%;width:min(63%,800px)}
 .sr-cards.one-side{top:auto;right:auto;bottom:auto;left:auto;inset:auto;right:1.5%;top:50%;bottom:auto;left:auto;transform:translateY(-54%);display:flex;flex-direction:column;gap:10px;width:min(250px,30%)}
 .sr-cards.one-side .sr-card{position:relative;top:auto;right:auto;bottom:auto;left:auto;inset:auto;width:auto;padding:12px 14px;transform:translateX(26px);opacity:0}
 .sr-cards.one-side.on .sr-card{animation:cardSide .6s cubic-bezier(.2,.8,.2,1) forwards}
 .sr-cards.one-side.on .sr-card-0{animation-delay:.5s}.sr-cards.one-side.on .sr-card-1{animation-delay:.68s}
 .sr-cards.one-side.on .sr-card-2{animation-delay:.86s}.sr-cards.one-side.on .sr-card-3{animation-delay:1.04s}
 @keyframes cardSide{to{opacity:1;transform:none}}
-.sr-angles{position:absolute;z-index:4;left:44%;top:3%;transform:translateX(-50%);display:flex;gap:6px;padding:5px;border-radius:999px;background:rgba(20,20,22,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14)}
+.sr-angles{position:absolute;z-index:4;left:38%;top:3%;transform:translateX(-50%);display:flex;gap:6px;padding:5px;border-radius:999px;background:rgba(20,20,22,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14)}
 .showroom[data-mode=film] .sr-angles{display:none}
 .sr-angle{all:unset;cursor:pointer;display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;color:rgba(255,255,255,.78);font:800 10px/1 var(--font,'Manrope',sans-serif);letter-spacing:.12em;text-transform:uppercase;transition:background .25s,color .25s}
 .sr-angle i{width:7px;height:7px;border-radius:50%;border:1.5px solid currentColor}
@@ -1504,9 +1504,11 @@ main .diagnostic h1 em,main .diagnostic h2 em,main h1 em,main h2 em{color:var(--
       </div>
       <h2 id="ahTitle" data-fr="À découvrir" data-en="Have a look">À découvrir</h2>
       <div class="ah-row" id="rowV" role="tabpanel">
-          <a class="ah-card car" href="#home" data-go="1" data-b3d="mercedes"><img src="assets/voitures/m/gle-a.webp" alt="Mercedes-AMG GLE 63 S AMG" loading="lazy"><div><strong>GLE 63 S AMG</strong><small>Mercedes-AMG</small></div></a>
-          <a class="ah-card car" href="#home" data-go="2" data-b3d="toyota"><img src="assets/voitures/m/prado70-a.webp" alt="Toyota Prado 70th" loading="lazy"><div><strong>Prado 70th</strong><small>Toyota</small></div></a>
-          <a class="ah-card car" href="#home" data-go="3" data-b3d="bmw"><img src="assets/voitures/m/bmw-a.webp" alt="BMW X5" loading="lazy"><div><strong>X5</strong><small>BMW</small></div></a>
+          <a class="ah-card car" href="#home" data-go="1" data-b3d="mercedes"><img src="assets/voitures/m/3d-gle-a.webp" alt="Mercedes-AMG GLE 63 S" loading="lazy"><div><strong>GLE 63 S AMG</strong><small>Mercedes-AMG</small></div></a>
+          <a class="ah-card car" href="#home" data-go="2" data-b3d="toyota"><img src="assets/voitures/m/3d-prado-a.webp" alt="Toyota Land Cruiser Prado" loading="lazy"><div><strong>Prado</strong><small>Toyota</small></div></a>
+          <a class="ah-card car" href="#home" data-go="3" data-b3d="bmw"><img src="assets/voitures/m/3d-x5-a.webp" alt="BMW X5 M" loading="lazy"><div><strong>X5 M</strong><small>BMW</small></div></a>
+          <a class="ah-card car" href="#home" data-go="4" data-b3d="audi"><img src="assets/voitures/m/3d-q7-a.webp" alt="Audi Q7" loading="lazy"><div><strong>Q7</strong><small>Audi</small></div></a>
+          <a class="ah-card car" href="#home" data-go="5" data-b3d="volkswagen"><img src="assets/voitures/m/3d-touareg-a.webp" alt="Volkswagen Touareg" loading="lazy"><div><strong>Touareg</strong><small>Volkswagen</small></div></a>
       </div>
       <div class="ah-row" id="rowS" role="tabpanel" hidden></div>
       <div class="ah-row" id="rowP" role="tabpanel" hidden></div>

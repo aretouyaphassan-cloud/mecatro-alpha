@@ -1,6 +1,6 @@
 /* Bannière d'accueil Mecatro Alpha (module). Ordre de lecture, en boucle :
    1. la vidéo de montage, en entier ;
-   2. trois véhicules, une seule fois chacun (Mercedes, Toyota Prado, BMW ; vraies photos détourées, 3 angles, logo 3D fin) ;
+   2. cinq véhicules, une seule fois chacun (Mercedes, Toyota, BMW, Audi, Volkswagen, les marques de la carte de visite ; rendus Blender détourés, 3 angles, logo 3D fin) ;
    3. la publicité de la marque (la bâche s'envole et découvre le logo), en entier ; puis la boucle reprend en 1.
    Un clic sur « Accueil » (menu, barre du bas, logo) relance la bannière au début (le montage).
    Hors écran ou onglet masqué : la vidéo se met en pause et reprend où elle en était, elle n'est jamais coupée.
@@ -16,46 +16,65 @@ function init() {
   const lite = matchMedia('(hover:none), (max-width:850px)').matches;
   const pic = src => (lite ? src.replace('voitures/', 'voitures/m/') : src);
   const S = (fr, en) => ({ fr, en });
-  const SA = 'CC BY-SA 4.0';
   const A = { front: S('Face', 'Front'), front34: S('3/4 avant', 'Front 3/4'), side: S('Profil', 'Side'), rear34: S('3/4 arrière', 'Rear 3/4'), rear: S('Arrière', 'Rear') };
-  const W = f => 'https://commons.wikimedia.org/wiki/File:' + f;
+  const SK = id => 'https://sketchfab.com/3d-models/' + id;
 
   const MODELS = [
     { brand: '', model: S('Le montage', 'The assembly'), word: '', tab: S('Montage', 'Assembly'), film: true,
       kind: S('De la structure au véhicule fini', 'From bare structure to finished vehicle') },
-    { brand: 'mercedes', model: 'GLE 63 S AMG', word: 'AMG', tab: 'GLE 63 AMG',
+    { brand: 'mercedes', model: 'GLE 63 S AMG', word: 'AMG', tab: 'GLE 63',
       kind: S('SUV hautes performances · génération W167 (2019–)', 'High-performance SUV · W167 generation (2019–)'),
       angles: [
-        { src: 'assets/voitures/gle-a.webp', face: 'r', label: A.front34, by: 'Alexander Migl', page: W('Mercedes-AMG_GLE_63_S_4MATIC_IMG_3430.jpg') },
-        { src: 'assets/voitures/gle-b.webp', face: 'r', label: A.front, by: 'Alexander Migl', page: W('Mercedes-AMG_GLE_63_S_4MATIC_IMG_3427.jpg') },
-        { src: 'assets/voitures/gle-c.webp', face: 'l', label: A.rear34, by: 'Alexander-93', page: W('2023_Mercedes-AMG_GLE_63_S_4MATIC_IMG_9842.jpg') }],
+        { src: 'assets/voitures/3d-gle-a.webp', face: 'r', label: A.front34, by: 'Nieve5677', page: SK('6c9cb81cdc7045c58382c2caae597abd') },
+        { src: 'assets/voitures/3d-gle-b.webp', face: 'r', label: A.side, by: 'Nieve5677', page: SK('6c9cb81cdc7045c58382c2caae597abd') },
+        { src: 'assets/voitures/3d-gle-c.webp', face: 'l', label: A.rear34, by: 'Nieve5677', page: SK('6c9cb81cdc7045c58382c2caae597abd') }],
       specs: [[S('Moteur', 'Engine'), S('V8 4.0 biturbo · hybridation légère EQ Boost', '4.0 V8 biturbo · EQ Boost mild hybrid')],
         [S('Boîte', 'Gearbox'), S('AMG Speedshift 9 rapports', 'AMG Speedshift 9-speed')],
         [S('Transmission', 'Drivetrain'), S('Intégrale 4MATIC+', '4MATIC+ all-wheel drive')],
         [S('Chez nous', 'In our workshop'), S('Diagnostic, suspension pneumatique, électronique', 'Diagnostics, air suspension, electronics')]] },
-    { brand: 'toyota', model: 'Land Cruiser Prado', word: 'Prado', tab: 'Prado 70th',
-      kind: S('Série « 70e anniversaire » · génération J150 (2021)', '"70th Anniversary" edition · J150 generation (2021)'),
+    { brand: 'toyota', masc: true, model: 'Land Cruiser Prado', word: 'Prado', tab: 'Prado',
+      kind: S('SUV tout-terrain · génération J150 restylée', 'Off-road SUV · facelifted J150 generation'),
       angles: [
-        { src: 'assets/voitures/prado70-a.webp', face: 'r', label: A.front, by: 'Tokumeigakarinoaoshima', page: W('Toyota_LAND_CRUISER_PRADO_TX_L_Package_70th_Anniversary_Limited_(3BA-TRJ150W)_front.jpg') },
-        { src: 'assets/voitures/prado70-b.webp', face: 'r', label: A.side, by: 'Tokumeigakarinoaoshima', page: W('Toyota_LAND_CRUISER_PRADO_TX_L_Package_70th_Anniversary_Limited_(3BA-TRJ150W).jpg') },
-        { src: 'assets/voitures/prado70-c.webp', face: 'l', label: A.rear, by: 'Tokumeigakarinoaoshima', page: W('Toyota_LAND_CRUISER_PRADO_TX_L_Package_70th_Anniversary_Limited_(3BA-TRJ150W)_rear.jpg') }],
+        { src: 'assets/voitures/3d-prado-a.webp', face: 'r', label: A.front34, by: 'Nieve5677', page: SK('0c1c34fbe0064dbeb2176803c9249542') },
+        { src: 'assets/voitures/3d-prado-b.webp', face: 'r', label: A.side, by: 'Nieve5677', page: SK('0c1c34fbe0064dbeb2176803c9249542') },
+        { src: 'assets/voitures/3d-prado-c.webp', face: 'l', label: A.rear34, by: 'Nieve5677', page: SK('0c1c34fbe0064dbeb2176803c9249542') }],
       specs: [[S('Moteur', 'Engine'), S('Essence 2.7 · Diesel 2.8', 'Petrol 2.7 · Diesel 2.8')],
         [S('Boîte', 'Gearbox'), S('Automatique 6 rapports', '6-speed automatic')],
         [S('Transmission', 'Drivetrain'), S('4x4 permanent', 'Full-time 4WD')],
         [S('Chez nous', 'In our workshop'), S('Injection diesel, train roulant', 'Diesel injection, running gear')]] },
-    { brand: 'bmw', model: 'X5', word: 'X5', tab: 'X5',
-      kind: S('SUV premium · génération G05 (2018–)', 'Premium SUV · G05 generation (2018–)'),
+    { brand: 'bmw', masc: true, model: 'X5 M', word: 'X5 M', tab: 'X5 M',
+      kind: S('SUV hautes performances · génération G05/F95 (2020–)', 'High-performance SUV · G05/F95 generation (2020–)'),
       angles: [
-        { src: 'assets/voitures/bmw-a.webp', face: 'r', label: A.front, by: 'Dinkun Chen', page: W('BMW_X5_(G05)_China_(15).jpg') },
-        { src: 'assets/voitures/bmw-b.webp', face: 'r', label: A.front34, by: 'Dinkun Chen', page: W('BMW_X5_(G05)_China_(21).jpg') },
-        { src: 'assets/voitures/bmw-c.webp', face: 'l', label: A.rear34, by: 'Alexander-93', page: W('BMW_X5_M_(G05)_1X7A7047.jpg') }],
-      specs: [[S('Moteur', 'Engine'), S('Essence 6 cyl. 3.0 / V8 4.4 · Diesel 3.0', 'Petrol 3.0 six / 4.4 V8 · Diesel 3.0')],
-        [S('Boîte', 'Gearbox'), S('Automatique Steptronic 8 rapports', '8-speed Steptronic automatic')],
-        [S('Transmission', 'Drivetrain'), S('Intégrale xDrive', 'xDrive all-wheel drive')],
-        [S('Chez nous', 'In our workshop'), S('Diagnostic, codage, électricité', 'Diagnostics, coding, electrics')]] }
+        { src: 'assets/voitures/3d-x5-a.webp', face: 'r', label: A.front34, by: 'Mona x Supercars', page: SK('4abeaa4dfee24ae5a49e12b624882e1b') },
+        { src: 'assets/voitures/3d-x5-b.webp', face: 'r', label: A.side, by: 'Mona x Supercars', page: SK('4abeaa4dfee24ae5a49e12b624882e1b') },
+        { src: 'assets/voitures/3d-x5-c.webp', face: 'l', label: A.rear34, by: 'Mona x Supercars', page: SK('4abeaa4dfee24ae5a49e12b624882e1b') }],
+      specs: [[S('Moteur', 'Engine'), S('V8 4.4 biturbo', '4.4 V8 biturbo')],
+        [S('Boîte', 'Gearbox'), S('M Steptronic 8 rapports', '8-speed M Steptronic')],
+        [S('Transmission', 'Drivetrain'), S('Intégrale M xDrive', 'M xDrive all-wheel drive')],
+        [S('Chez nous', 'In our workshop'), S('Diagnostic, codage, électricité', 'Diagnostics, coding, electrics')]] },
+    { brand: 'audi', masc: true, ask: true, model: 'Q7', word: 'Q7', tab: 'Q7',
+      kind: S('Grand SUV · génération 4M restylée (2019–)', 'Large SUV · facelifted 4M generation (2019–)'),
+      angles: [
+        { src: 'assets/voitures/3d-q7-a.webp', face: 'r', label: A.front34, by: 'Nieve5677', page: SK('8dcf5aa9359b495c986ca7bac09f31b4') },
+        { src: 'assets/voitures/3d-q7-b.webp', face: 'r', label: A.side, by: 'Nieve5677', page: SK('8dcf5aa9359b495c986ca7bac09f31b4') },
+        { src: 'assets/voitures/3d-q7-c.webp', face: 'l', label: A.rear34, by: 'Nieve5677', page: SK('8dcf5aa9359b495c986ca7bac09f31b4') }],
+      specs: [[S('Moteur', 'Engine'), S('Essence V6 3.0 TFSI · Diesel V6 3.0 TDI', 'Petrol 3.0 V6 TFSI · Diesel 3.0 V6 TDI')],
+        [S('Boîte', 'Gearbox'), S('Tiptronic 8 rapports', '8-speed tiptronic')],
+        [S('Transmission', 'Drivetrain'), S('Intégrale quattro', 'quattro all-wheel drive')],
+        [S('Chez nous', 'In our workshop'), S('Diagnostic, électricité, électronique', 'Diagnostics, electrics, electronics')]] },
+    { brand: 'volkswagen', masc: true, model: 'Touareg', word: 'Touareg', tab: 'Touareg',
+      kind: S('Grand SUV · 3e génération (2018–)', 'Large SUV · third generation (2018–)'),
+      angles: [
+        { src: 'assets/voitures/3d-touareg-a.webp', face: 'r', label: A.front34, by: 'Nieve5677', page: SK('a8789ac8069441068533d76a8dda367f') },
+        { src: 'assets/voitures/3d-touareg-b.webp', face: 'r', label: A.side, by: 'Nieve5677', page: SK('a8789ac8069441068533d76a8dda367f') },
+        { src: 'assets/voitures/3d-touareg-c.webp', face: 'l', label: A.rear34, by: 'Nieve5677', page: SK('a8789ac8069441068533d76a8dda367f') }],
+      specs: [[S('Moteur', 'Engine'), S('Essence V6 3.0 TSI · Diesel V6 3.0 TDI', 'Petrol 3.0 V6 TSI · Diesel 3.0 V6 TDI')],
+        [S('Boîte', 'Gearbox'), S('Automatique 8 rapports', '8-speed automatic')],
+        [S('Transmission', 'Drivetrain'), S('Intégrale 4MOTION', '4MOTION all-wheel drive')],
+        [S('Chez nous', 'In our workshop'), S('Diagnostic, électricité, programmation', 'Diagnostics, electrics, programming')]] }
   ];
   const T = {
-    diag: S('Diagnostic pour ma ', 'Diagnose my '), parts: S('Pièces ', 'Parts · '),
+    diag: S('Diagnostic pour ma ', 'Diagnose my '), diagM: S('Diagnostic pour mon ', 'Diagnose my '), parts: S('Pièces ', 'Parts · '),
     pause: S('Mettre en pause', 'Pause'), play: S('Reprendre', 'Resume'), angle: S('Choisir l\'angle', 'Choose the angle'),
     note: S('Caractéristiques indicatives, selon génération, version et marché.', 'Indicative specifications; they vary by generation, trim and market.')
   };
@@ -139,18 +158,22 @@ function init() {
       tabs[i].querySelector('span').textContent = txt(m.tab); tabs[i].setAttribute('aria-label', txt(m.tab));
       if (m.film) { splitTitle(s.querySelector('.slide-model'), m.model); return; }
       const [a1, a2] = s.querySelectorAll('.slide-actions a');
-      a1.textContent = T.diag[L] + m.model + ' ↗'; a2.textContent = T.parts[L] + brandName(m.brand);
+      a1.textContent = (m.masc ? T.diagM : T.diag)[L] + m.model.replace(/ /g, '\u00a0') + '\u00a0↗'; a2.textContent = T.parts[L] + brandName(m.brand);
+      if (m.ask) { // marque absente du catalogue de pièces : la demande part sur WhatsApp
+        a2.href = 'https://wa.me/237695821512?text=' + encodeURIComponent((L === 'fr' ? 'Bonjour Mecatro Alpha, je cherche une pièce pour mon ' : 'Hello Mecatro Alpha, I am looking for a part for my ') + brandName(m.brand) + ' ' + m.model + '.');
+        a2.target = '_blank'; a2.rel = 'noopener';
+      }
     });
     if (current >= 0 && !MODELS[current].film) { fillCards(MODELS[current]); [...angleBar.children].forEach((b, k) => { b.querySelector('span').textContent = MODELS[current].angles[k].label[L]; }); setCredit(); }
     $('#showcaseNote').textContent = T.note[L];
     pauseBtn.setAttribute('aria-label', paused ? T.play[L] : T.pause[L]);
   }
 
-  // Crédit obligatoire (licence CC BY-SA 4.0) de la photo affichée.
+  // Crédit obligatoire (licence CC BY 4.0) du modèle 3D affiché.
   function setCredit() {
     const m = MODELS[current]; if (!m || m.film) return;
     const a = m.angles[angle], L = lang();
-    credit.innerHTML = (L === 'fr' ? 'Photo : ' : 'Photo: ') + '<a href="' + a.page + '" target="_blank" rel="noopener">' + a.by + '</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">' + SA + '</a>' + (L === 'fr' ? ' · détourée, plaque floutée' : ' · cut out, plate blurred');
+    credit.innerHTML = (L === 'fr' ? 'Modèle 3D : ' : '3D model: ') + '<a href="' + a.page + '" target="_blank" rel="noopener">' + a.by + '</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>' + (L === 'fr' ? ' · image de synthèse, couleurs modifiées' : ' · computer-generated image, colours changed');
   }
 
   // ------------------------------------------------------------------ studio photo : vraie photo détourée, animée en relief
