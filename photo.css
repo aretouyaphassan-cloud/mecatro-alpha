@@ -96,7 +96,7 @@ main>section.app-home:not([hidden]){position:relative;z-index:5;margin-top:-30px
 /* ---- services : cartes photo ---- */
 .service-grid{display:grid!important;grid-template-columns:repeat(3,1fr);gap:20px!important;background:none!important;border:0!important}
 .service-card{position:relative;display:flex!important;flex-direction:column;min-height:0!important;padding:0 0 22px!important;border-radius:24px!important;background:#fff!important;color:var(--ink)!important;box-shadow:0 14px 30px rgba(24,48,54,.15)!important;overflow:hidden}
-.service-card .svc-ph{display:block;width:100%;height:190px;object-fit:cover;background:var(--soft)}
+.service-card .svc-ph{display:block;width:100%;height:250px;object-fit:cover;background:var(--soft)}
 .service-card h3,.service-card p{margin:0!important;padding:0 20px!important;position:relative}
 .service-card h3{background:#fff;border-radius:22px 22px 0 0;margin-top:-22px!important;padding-top:20px!important;font-size:20px!important}
 .service-card p{padding-top:8px!important;color:var(--txt2)!important;font-size:15px;line-height:1.5;padding-right:74px!important}
@@ -114,7 +114,7 @@ main>section.page-hero:not([hidden]){margin-top:20px!important}
 .svc-visual{position:relative;width:100%!important;height:250px!important;aspect-ratio:auto!important;border-radius:0!important;background:var(--soft)!important;overflow:hidden}
 .svc-visual img{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;width:100%;height:100%;object-fit:cover}
 .svc-visual b{display:none}
-.svc-body{position:relative;margin-top:-26px;padding:24px 24px 24px!important;background:#fff;border-radius:26px 26px 0 0;display:flex;flex-direction:column;flex:1}
+.svc-body{position:relative;margin-top:-26px;width:100%;box-sizing:border-box;padding:24px 24px 24px!important;background:#fff;border-radius:26px 26px 0 0;display:flex;flex-direction:column;flex:1}
 .svc-body h2{font-size:25px!important;margin:0 0 8px}
 .svc-body .btn{align-self:flex-end;margin-top:auto}
 .svc-info{border:0!important}
