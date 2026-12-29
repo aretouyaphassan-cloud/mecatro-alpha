@@ -42,7 +42,7 @@ function init() {
         [S('Boîte', 'Gearbox'), S('Automatique 6 rapports', '6-speed automatic')],
         [S('Transmission', 'Drivetrain'), S('4x4 permanent', 'Full-time 4WD')],
         [S('Chez nous', 'In our workshop'), S('Injection diesel, train roulant', 'Diesel injection, running gear')]] },
-    { brand: 'bmw', masc: true, model: 'X5 M', word: 'X5 M', tab: 'X5 M',
+    { brand: 'bmw', masc: true, ask: true, model: 'X5 M', word: 'X5 M', tab: 'X5 M',
       kind: S('SUV hautes performances · génération G05/F95 (2020–)', 'High-performance SUV · G05/F95 generation (2020–)'),
       angles: [
         { src: 'assets/voitures/3d-x5-a.webp', face: 'r', label: A.front34, by: 'Mona x Supercars', page: SK('4abeaa4dfee24ae5a49e12b624882e1b') },
